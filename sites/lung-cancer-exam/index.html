@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lung Cancer AI Exam</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#243449; --line:#334155;
+    --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --good:#4ade80;
+    --bad:#f87171; --warn:#fbbf24; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55;
+  }
+  header{
+    padding:28px 20px 18px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#111c33,#0f172a);
+  }
+  .wrap{max-width:900px; margin:0 auto; padding:0 16px;}
+  h1{font-size:26px; margin:0 0 6px;}
+  h2{font-size:20px; margin:0 0 10px; color:var(--accent);}
+  .sub{color:var(--muted); font-size:14px; max-width:760px;}
+  .legend{margin-top:12px; font-size:13px; color:var(--muted);}
+  .pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; margin-right:6px;}
+  .pill.mc{background:#0c4a6e; color:#7dd3fc;}
+  .pill.calc{background:#4c1d95; color:#c4b5fd;}
+  main{max-width:900px; margin:0 auto; padding:20px 16px 60px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 18px 16px; margin-bottom:18px;
+  }
+  .qhead{display:flex; align-items:baseline; gap:10px; margin-bottom:10px;}
+  .qnum{font-weight:700; color:var(--accent); white-space:nowrap;}
+  .qpts{margin-left:auto; font-size:12px; color:var(--muted);}
+  .qtext{font-size:15.5px; margin:0 0 12px;}
+  .opts{display:flex; flex-direction:column; gap:9px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:10px;
+    border:1px solid var(--line); background:var(--card2); cursor:pointer; font-size:14.5px;
+    transition:background .12s,border-color .12s;
+  }
+  .opt:hover{border-color:var(--accent);}
+  .opt input{margin-top:3px; accent-color:var(--accent); width:16px; height:16px; flex:0 0 16px;}
+  .opt.correct{border-color:var(--good); background:rgba(74,222,128,.12);}
+  .opt.wrong{border-color:var(--bad); background:rgba(248,113,113,.12);}
+  .explain{
+    margin-top:12px; font-size:13.5px; color:var(--muted); background:#0b1424;
+    border-left:3px solid var(--violet); padding:10px 12px; border-radius:0 8px 8px 0;
+    display:none;
+  }
+  .explain.show{display:block;}
+  .explain b{color:var(--text);}
+  input.num{
+    font:inherit; font-size:15px; padding:8px 10px; border-radius:8px; border:1px solid var(--line);
+    background:#0b1424; color:var(--text); width:160px;
+  }
+  .calcbox{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;}
+  .calcbox .unit{color:var(--muted); font-size:13px;}
+  .toolbar{
+    position:sticky; top:0; z-index:5; background:var(--bg); padding:12px 0;
+    border-bottom:1px solid var(--line); margin-bottom:20px;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  button{
+    font:inherit; font-weight:600; cursor:pointer; border-radius:10px; border:1px solid var(--line);
+    padding:9px 16px; background:var(--accent); color:#04121f;
+  }
+  button.ghost{background:transparent; color:var(--accent); border-color:var(--accent);}
+  .score{font-size:15px; font-weight:600; margin-left:auto;}
+  .score span{color:var(--accent);}
+  .badge-ok{color:var(--good); font-weight:700;}
+  .badge-no{color:var(--bad); font-weight:700;}
+  footer{max-width:900px; margin:0 auto; padding:10px 16px 40px; color:var(--muted); font-size:12.5px;}
+  .tag{font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:1px 6px;}
+  @media(max-width:560px){ h1{font-size:22px;} .card{padding:14px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🫁 Lung Cancer AI — Assessment</h1>
+    <div class="sub">A combined exam drawn from the reference papers in the "RAG Test 1" collection: lung nodule detection, CNN/transformer image classification, capsule networks, object detection, and tumor segmentation. <b>8 multiple-choice</b> + <b>5 computational</b> questions.</div>
+    <div class="legend">
+      <span class="pill mc">Multiple choice</span>
+      <span class="pill calc">Computational — enter a numeric answer</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <button id="grade">Grade exam</button>
+    <button id="reset" class="ghost">Reset answers</button>
+    <div class="score" id="score">Score: —</div>
+  </div>
+  <div id="questions"></div>
+</main>
+<footer>
+  Sources: SACL / LUNA25 (2510.26923), VGG16 CT classification (Klangbunrueang 2025), Enhanced CNN CT diagnosis (Shatnawi 2025), CapsNet–YOLO hybrid (Mattmann 2025), YOLO early-detection (Huang 2025), DWT + MultiResUNet tumor segmentation (Farheen 2022).
+</footer>
+
+<script>
+const QUESTIONS = [
+  // ---------------- MULTIPLE CHOICE ----------------
+  {
+    type:"mc", pts:1,
+    q:"In the SACL (Scale-Adaptive Curriculum Learning) study on the LUNA25 dataset, at 10% of the training data SACL improved mAP50 over the baseline by 4.6 percentage points and the baseline mAP50 was 53.18%. What is the closest mAP50 achieved by SACL at the 10% data scale?",
+    options:["54.00%","55.61%","57.44%","59.46%","61.99%"],
+    answer:1,
+    explain:"SACL's mAP50 at 10% data is reported as <b>55.61%</b> (Table 1), about 4.6pp above the 53.18% baseline."
+  },
+  {
+    type:"mc", pts:1,
+    q:"In the Klangbunrueang (2025) CT classification study, the dataset contained 1097 CT images from 110 patients classified into three categories. Which three categories were they?",
+    options:["Lung, liver, and kidney","Normal, benign, and malignant","SCLC, NSCLC, and metastatic","Early, intermediate, and late stage"],
+    answer:1,
+    explain:"The images were labeled <b>Normal, Benign, and Malignant</b>; VGG16 reached a test accuracy of 98.18%."
+  },
+  {
+    type:"mc", pts:1,
+    q:"In Shatnawi (2025), the dataset was divided into four classes. Which class had the fewest images?",
+    options:["Large cell carcinoma (187)","Adenocarcinoma (338)","Squamous cell carcinoma (260)","Normal (215)"],
+    answer:0,
+    explain:"Class counts: adenocarcinoma 338, large cell carcinoma <b>187</b> (fewest), squamous cell 260, normal 215."
+  },
+  {
+    type:"mc", pts:1,
+    q:"In the SACL paper's SACL-vs-baseline comparison, at which data scale does SACL show the LARGEST mAP50 improvement over the baseline?",
+    options:["100%","50%","20%","10%"],
+    answer:3,
+    explain:"At <b>10%</b> data SACL gains ~2.43pp (55.61 vs 53.18), the largest gap; gaps shrink toward zero at full data (69.06 vs 67.22)."
+  },
+  {
+    type:"mc", pts:1,
+    q:"In the Huang (2025) study comparing YOLO versions for lung cancer detection on the Lung-PET-CT-Dx dataset, which YOLO version performed best, and with what precision?",
+    options:["YOLOv11","YOLOv10","YOLOv9","YOLOv8, precision 90.32%"],
+    answer:3,
+    explain:"<b>YOLOv8</b> outperformed the other versions, with precision 90.32% and recall 84.91%."
+  },
+  {
+    type:"mc", pts:1,
+    q:"The SACL study's preprocessing pipeline excluded clinically insignificant nodules smaller than a certain diameter before saving 512×512 slices. What was that cutoff?",
+    options:["1 mm","3 mm","5 mm","10 mm"],
+    answer:1,
+    explain:"Nodules <b>smaller than 3 mm</b> in diameter were filtered out; slices were saved as 512×512 PNG images after CLAHE."
+  },
+  {
+    type:"mc", pts:1,
+    q:"In the Farheen (2022) lung-tumor segmentation work (LOTUS dataset + DWT + Deeply Supervised MultiResUNet), which model was used?",
+    options:["U-Net with 3D kernels only","Deeply Supervised MultiResUNet","ResNet50","Mask R-CNN"],
+    answer:1,
+    explain:"A <b>Deeply Supervised MultiResUNet</b> was used, deliberately avoiding 3D kernels, improving the Dice coefficient to 0.8472."
+  },
+  {
+    type:"mc", pts:1,
+    q:"In the Shatnawi (2025) results, which model achieved 100% testing accuracy?",
+    options:["VGG16","Enhanced CNN","ResNet50","ConvNeXt"],
+    answer:1,
+    explain:"The <b>Enhanced CNN</b> hit 100% test accuracy (VGG16 99%, ResNet50 94.5%, ConvNeXt 87%, InceptionV3 76.9%, EfficientNetB0 97.9%)."
+  },
+
+  // ---------------- COMPUTATIONAL ----------------
+  {
+    type:"num", pts:2,
+    q:"Compute the SACL adjusted learning rate η′ for a given stage using the scale-aware formula η′ = η · [1 − 0.3(1 − ρ)·(s/S)].",
+    detail:"Take baseline learning rate η = 0.001, relative data scale ρ = 0.20, current stage index s = 2, and total number of stages S = 3. Enter the value of η′.",
+    answer:0.00084, tol:1e-6,
+    explain:"η′ = 0.001 × [1 − 0.3·(1 − 0.20)·(2/3)] = 0.001 × [1 − 0.3·0.8·(2/3)] = 0.001 × [1 − 0.16] = 0.001 × 0.84 = <b>0.00084</b>."
+  },
+  {
+    type:"num", pts:2,
+    q:"Compute the SACL adjusted dropout probability p′ using p′ = min{0.3, pdrop + 0.2(1 − ρ)}.",
+    detail:"Take base dropout pdrop = 0.15 and relative data scale ρ = 0.50. Enter the value of p′.",
+    answer:0.25, tol:1e-6,
+    explain:"p′ = min{0.3, 0.15 + 0.2·(1 − 0.50)} = min{0.3, 0.15 + 0.10} = min{0.3, 0.25} = <b>0.25</b>."
+  },
+  {
+    type:"num", pts:2,
+    q:"In the SACL paper's patient-level 80/10/10 split there are 47,086 training slices. If the relative data scale ρ = 0.10 is applied to the training set, how many training slices are available? (Round to the nearest integer.)",
+    detail:"Use ρ × (number of training slices).",
+    answer:4709, tol:1,
+    explain:"0.10 × 47,086 = <b>4,708.6 ≈ 4,709</b> training slices."
+  },
+  {
+    type:"num", pts:2,
+    q:"In the Shatnawi (2025) four-class dataset, how many total images were used in the study?",
+    detail:"Sum the per-class counts: adenocarcinoma, large cell carcinoma, squamous cell carcinoma, and normal.",
+    answer:1000, tol:0,
+    explain:"338 + 187 + 260 + 215 = <b>1,000</b> images."
+  },
+  {
+    type:"num", pts:2,
+    q:"In the Huang (2025) study YOLOv8 had precision 90.32% and recall 84.91%. Compute the F1-score (harmonic mean of precision and recall).",
+    detail:"F1 = 2·P·R / (P + R). Use P = 0.9032 and R = 0.8491. Enter the F1 value.",
+    answer:0.8753, tol:1e-4,
+    explain:"F1 = 2·(0.9032·0.8491)/(0.9032+0.8491) = 2·0.766907/1.7523 = 1.533814/1.7523 ≈ <b>0.8753</b>."
+  }
+];
+
+const qs = document.getElementById('questions');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function build(){
+  qs.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    const pill=q.type==='mc'?'<span class="pill mc">Multiple choice</span>':'<span class="pill calc">Computational</span>';
+    let body='';
+    if(q.type==='mc'){
+      body='<div class="opts">'+q.options.map((o,j)=>
+        `<label class="opt" data-q="${i}" data-j="${j}">
+           <input type="radio" name="q${i}" value="${j}">
+           <span>${esc(o)}</span>
+         </label>`).join('')+'</div>';
+    } else {
+      body=`<div class="calcbox">
+        <input class="num" id="num${i}" type="number" step="any" placeholder="numeric answer">
+        <span class="unit">${q.detail||''}</span>
+      </div>`;
+    }
+    card.innerHTML=`
+      <div class="qhead">${pill}<span class="qnum">Q${i+1}</span><span class="qpts">${q.pts} pt${q.pts>1?'s':''}</span></div>
+      <p class="qtext">${esc(q.q)}</p>
+      ${body}
+      <div class="explain" id="ex${i}"></div>`;
+    qs.appendChild(card);
+  });
+}
+build();
+
+document.getElementById('grade').addEventListener('click',grade);
+document.getElementById('reset').addEventListener('click',reset);
+
+function grade(){
+  let gained=0, total=0;
+  QUESTIONS.forEach((q,i)=>{
+    total+=q.pts;
+    const ex=document.getElementById('ex'+i);
+    let ok=false, note='';
+    if(q.type==='mc'){
+      const sel=document.querySelector(`input[name="q${i}"]:checked`);
+      const j=sel?parseInt(sel.value):null;
+      ok=(j===q.answer);
+      document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(o=>{
+        o.classList.remove('correct','wrong');
+        const oj=parseInt(o.dataset.j);
+        if(oj===q.answer) o.classList.add('correct');
+        if(oj===j && oj!==q.answer) o.classList.add('wrong');
+      });
+    } else {
+      const val=parseFloat(document.getElementById('num'+i).value);
+      ok=!isNaN(val)&&Math.abs(val-q.answer)<=q.tol;
+      note=` (expected ${q.answer})`;
+    }
+    if(ok) gained+=q.pts;
+    ex.innerHTML=`<b>${ok?'✔ Correct':'✘ Incorrect'}.</b>${q.explain}${note?`<br>${note}`:''}`;
+    ex.classList.add('show');
+  });
+  const sc=document.getElementById('score');
+  sc.innerHTML=`Score: <span>${gained}</span> / ${total} ${gained===total?'— all correct! 🎉':''}`;
+  sc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function reset(){
+  document.querySelectorAll('input').forEach(i=>{ i.checked=false; if(i.type==='number') i.value=''; });
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+  document.querySelectorAll('.explain').forEach(e=>{e.classList.remove('show'); e.innerHTML='';});
+  document.getElementById('score').innerHTML='Score: —';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
