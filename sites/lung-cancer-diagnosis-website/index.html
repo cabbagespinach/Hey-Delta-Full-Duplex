@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning for Lung Cancer Diagnosis from CT Scan Images</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --ink-soft: #44506a;
+    --muted: #6b7690;
+    --line: #e3e8f0;
+    --bg: #ffffff;
+    --bg-alt: #f6f8fb;
+    --bg-dark: #141c2b;
+    --accent: #155e86;
+    --accent-soft: #e7f1f7;
+    --teal: #0f8a7d;
+    --radius: 10px;
+    --maxw: 1080px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 16.5px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: var(--maxw); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; flex-shrink: 0;
+  }
+  .brand small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+  nav.main-nav { display: flex; gap: 4px; }
+  nav.main-nav a {
+    color: var(--ink-soft); font-size: 14px; font-weight: 500;
+    padding: 7px 12px; border-radius: 7px;
+  }
+  nav.main-nav a:hover { background: var(--bg-alt); text-decoration: none; }
+  .nav-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 18px; color: var(--ink); }
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--bg-dark); color: #e8edf5; }
+  .hero-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 72px 24px 64px;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+  }
+  .hero .kicker {
+    display: inline-block; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #8fd0e8; border: 1px solid rgba(143,208,232,0.35); border-radius: 999px;
+    padding: 5px 14px; margin-bottom: 22px; font-weight: 600;
+  }
+  .hero h1 { font-size: 38px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 18px; }
+  .hero p.lede { font-size: 17.5px; color: #b9c4d8; max-width: 54ch; }
+  .hero-cards { display: grid; gap: 14px; }
+  .hero-stat {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius); padding: 16px 18px;
+  }
+  .hero-stat .num { font-size: 28px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+  .hero-stat .lbl { font-size: 13px; color: #9aa7c0; margin-top: 2px; }
+  .hero-stat.wide { display: flex; align-items: baseline; gap: 12px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 0; }
+  section:nth-of-type(even) { background: var(--bg-alt); }
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .section-label {
+    font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 10px;
+  }
+  h2 { font-size: 29px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px; line-height: 1.25; }
+  h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+  .section-intro { color: var(--ink-soft); max-width: 72ch; margin-bottom: 36px; font-size: 17px; }
+  p + p { margin-top: 14px; }
+
+  /* ---------- Article / paper info ---------- */
+  .paper-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; box-shadow: 0 1px 3px rgba(20,28,43,0.05);
+  }
+  section:nth-of-type(even) .paper-card { background: #fff; }
+  .paper-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 28px; margin-top: 18px; }
+  .paper-meta dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+  .paper-meta dd { font-size: 15px; color: var(--ink); }
+  .abstract { margin-top: 26px; border-left: 3px solid var(--accent); padding: 6px 0 6px 20px; color: var(--ink-soft); font-size: 15.5px; }
+
+  /* ---------- Two-column feature ---------- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; box-shadow: 0 1px 3px rgba(20,28,43,0.04);
+  }
+  .card .icon {
+    width: 42px; height: 42px; border-radius: 10px; background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center; font-size: 21px; margin-bottom: 14px;
+  }
+  .card p { color: var(--ink-soft); font-size: 14.5px; }
+  .card.teal .icon { background: #e3f4f1; }
+
+  /* ---------- Pipeline ---------- */
+  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 8px; }
+  .pipe-step { position: relative; padding: 22px 18px; border: 1px solid var(--line); border-left: none; background: #fff; }
+  .pipe-step:first-child { border-left: 1px solid var(--line); border-radius: var(--radius) 0 0 var(--radius); }
+  .pipe-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+  .pipe-step .step-num {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+  }
+  .pipe-step h4 { font-size: 15.5px; font-weight: 600; margin-bottom: 6px; }
+  .pipe-step p { font-size: 13.5px; color: var(--ink-soft); }
+  .pipe-arrow {
+    position: absolute; right: -11px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; background: var(--bg-alt); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; z-index: 2;
+    color: var(--accent); font-size: 12px;
+  }
+  section:nth-of-type(even) .pipe-arrow { background: var(--bg-alt); }
+  .pipe-note { font-size: 13.5px; color: var(--muted); margin-top: 16px; }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 1px 3px rgba(20,28,43,0.04); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+  thead th {
+    text-align: left; padding: 13px 18px; background: var(--bg-dark); color: #dfe6f2;
+    font-weight: 600; font-size: 13px; letter-spacing: 0.03em; white-space: nowrap;
+  }
+  tbody td { padding: 12px 18px; border-top: 1px solid var(--line); }
+  tbody tr:hover { background: var(--bg-alt); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .best { font-weight: 700; color: var(--accent); }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    background: var(--accent-soft); color: var(--accent); border-radius: 5px; padding: 2px 7px; margin-left: 6px;
+  }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  /* ---------- Bars ---------- */
+  .bars { margin-top: 8px; }
+  .bar-row { display: grid; grid-template-columns: 130px 1fr 64px; gap: 12px; align-items: center; margin-bottom: 13px; }
+  .bar-label { font-size: 14px; font-weight: 500; color: var(--ink-soft); text-align: right; }
+  .bar-track { background: #e9edf4; border-radius: 999px; height: 26px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2f7ea9, var(--accent)); transition: width 1s ease; }
+  .bar-fill.top { background: linear-gradient(90deg, #0f8a7d, var(--teal)); }
+  .bar-val { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar-val.top { color: var(--teal); }
+
+  /* ---------- Dataset split ---------- */
+  .split-strip { display: flex; height: 34px; border-radius: 8px; overflow: hidden; margin: 20px 0 10px; border: 1px solid var(--line); }
+  .split-strip div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 600; }
+  .split-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: var(--ink-soft); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+
+  /* ---------- Enhancements ---------- */
+  .tech-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .tech-item { display: flex; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .tech-item .tag {
+    flex-shrink: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em;
+    background: var(--bg-alt); border: 1px solid var(--line); color: var(--ink-soft);
+    border-radius: 6px; padding: 4px 9px; height: fit-content; white-space: nowrap;
+  }
+  .tech-item p { font-size: 13.5px; color: var(--ink-soft); }
+
+  /* ---------- Metrics defs ---------- */
+  .metric-defs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .metric-def { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .metric-def .mname { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .metric-def .formula {
+    font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+    border-radius: 6px; padding: 7px 10px; display: inline-block; margin: 6px 0;
+  }
+  .metric-def p { font-size: 13px; color: var(--ink-soft); }
+
+  /* ---------- Related work ---------- */
+  .rel-list { display: grid; gap: 14px; }
+  .rel-item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; align-items: center; }
+  .rel-item .rname { font-weight: 600; font-size: 15px; }
+  .rel-item .rfind { font-size: 13.5px; color: var(--ink-soft); grid-column: 1 / -1; }
+  .rel-item .rac { font-size: 20px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rel-item .rac small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ---------- Implications / challenges ---------- */
+  .imp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .imp-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .imp-box ul { list-style: none; margin-top: 14px; }
+  .imp-box li { position: relative; padding-left: 26px; margin-bottom: 12px; font-size: 14.5px; color: var(--ink-soft); }
+  .imp-box li::before { position: absolute; left: 0; top: 3px; font-size: 14px; }
+  .imp-box.good li::before { content: "✓"; color: var(--teal); font-weight: 700; }
+  .imp-box.caut li::before { content: "!"; color: #b7791f; font-weight: 700; }
+
+  /* ---------- Key takeaways ---------- */
+  .takeaways { counter-reset: tk; display: grid; gap: 0; }
+  .takeaway { display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .takeaway:last-child { border-bottom: none; }
+  .takeaway .tn {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--bg-dark); color: #8fd0e8;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700;
+  }
+  .takeaway h4 { font-size: 16.5px; font-weight: 600; margin-bottom: 4px; }
+  .takeaway p { font-size: 14.5px; color: var(--ink-soft); }
+
+  /* ---------- References ---------- */
+  .refs { background: #fff; }
+  .ref-list { display: grid; gap: 12px; counter-reset: ref; }
+  .ref {
+    display: grid; grid-template-columns: 34px 1fr; gap: 14px;
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+    font-size: 14.5px; color: var(--ink-soft);
+  }
+  .ref .rn { font-weight: 700; color: var(--muted); font-size: 13px; padding-top: 2px; }
+  .ref b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--bg-dark); color: #93a0b8; padding: 40px 0; font-size: 14px; }
+  .footer-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .footer-grid { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  footer .disclaimer { max-width: 62ch; margin-top: 18px; font-size: 13px; color: #7d8aa3; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; }
+  footer a { color: #8fd0e8; }
+
+  .top-link { font-size: 13px; color: #93a0b8; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px; }
+    .grid-2, .tech-list, .imp-grid { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .pipeline { grid-template-columns: 1fr; }
+    .pipe-step { border-left: 1px solid var(--line); border-radius: 0 !important; }
+    .pipe-step:first-child { border-radius: var(--radius) var(--radius) 0 0 !important; }
+    .pipe-step:last-child { border-radius: 0 0 var(--radius) var(--radius) !important; }
+    .pipe-arrow { display: none; }
+    .metric-defs { grid-template-columns: 1fr 1fr; }
+    .bar-row { grid-template-columns: 96px 1fr 56px; }
+    h1, .hero h1 { font-size: 30px; }
+    h2 { font-size: 25px; }
+    nav.main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: 10px 16px 16px; border-bottom: 1px solid var(--line); box-shadow: 0 8px 20px rgba(20,28,43,0.08); }
+    nav.main-nav.open { display: flex; }
+    .nav-toggle { display: block; }
+  }
+  @media (max-width: 540px) {
+    .grid-3, .grid-4, .metric-defs, .rel-item { grid-template-columns: 1fr; }
+    .rel-item { grid-template-columns: 1fr; }
+    .rel-item .rac { white-space: normal; }
+    body { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" style="text-decoration:none">
+      <span class="brand-mark">CT</span>
+      <span>Deep Learning &amp; Lung Cancer Imaging
+        <small>Research overview · Intelligence-Based Medicine (2025)</small>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#study">The Study</a>
+      <a href="#pipeline">Methodology</a>
+      <a href="#models">Models</a>
+      <a href="#results">Results</a>
+      <a href="#context">Field Context</a>
+      <a href="#implications">Implications</a>
+      <a href="#references">References</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="kicker">Peer-reviewed research overview</span>
+      <h1>Deep Learning–Based Approach to Diagnose Lung Cancer Using CT-Scan Images</h1>
+      <p class="lede">
+        A research study that designed an Enhanced Convolutional Neural Network (CNN) and compared it
+        against five pre-trained architectures — ConvNeXt, VGG16, ResNet50, InceptionV3, and
+        EfficientNetB0 — for classifying chest CT scans into four categories: adenocarcinoma,
+        large cell carcinoma, squamous cell carcinoma, and normal.
+      </p>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-stat wide">
+        <div>
+          <div class="num">100%</div>
+          <div class="lbl">Testing accuracy of the Enhanced CNN</div>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">1,000</div>
+        <div class="lbl">Annotated chest CT scan images (4 classes)</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">6</div>
+        <div class="lbl">Model architectures evaluated head-to-head</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDY ============ -->
+<section id="study">
+  <div class="container">
+    <div class="section-label">The study</div>
+    <h2>What this research set out to do</h2>
+    <p class="section-intro">
+      Lung cancer is one of the leading causes of cancer-related mortality worldwide. A critical
+      obstacle is early detection: 49–53% of cases are identified only at stage 4, where five-year
+      survival drops below 6%. Conversely, patients diagnosed at stage 1 with non-small cell lung
+      cancer see survival chances increase substantially. Manual reading of CT images is slow,
+      fatigue-prone, and limited by image quality — a gap this study aims to close with deep learning.
+    </p>
+
+    <div class="paper-card">
+      <h3>Shatnawi, Abuein &amp; Al-Quraan — Intelligence-Based Medicine, Vol. 11 (2025), 100188</h3>
+      <dl class="paper-meta">
+        <div>
+          <dt>Authors</dt>
+          <dd>Mohammad Q. Shatnawi, Qusai Abuein, Romesaa Al-Quraan</dd>
+        </div>
+        <div>
+          <dt>Affiliation</dt>
+          <dd>Faculty of Computer &amp; Information Technology, Jordan University of Science and Technology, Irbid, Jordan</dd>
+        </div>
+        <div>
+          <dt>Journal</dt>
+          <dd>Intelligence-Based Medicine, Vol. 11 (2025), article 100188</dd>
+        </div>
+        <div>
+          <dt>Published</dt>
+          <dd>Accepted 4 Dec 2024 · Online 12 Dec 2024 · Open access (CC BY 4.0)</dd>
+        </div>
+      </dl>
+      <p class="abstract">
+        The work focuses on the automatic classification and prediction of lung cancer using
+        computed tomography (CT) scans, employing deep learning strategies — specifically Enhanced
+        Convolutional Neural Networks — to enable rapid and accurate image analysis. The researchers
+        developed pre-trained models including ConvNeXtSmall, VGG16, ResNet50, InceptionV3, and
+        EfficientNetB0. The Enhanced CNN model achieved a testing accuracy of 100%, outperforming
+        all other models (ConvNeXt 87%, VGG16 99%, ResNet50 94.5%, InceptionV3 76.9%,
+        EfficientNetB0 97.9%). The authors describe it as the first study to reach 100% testing
+        accuracy with an Enhanced CNN for this task.
+      </p>
+    </div>
+
+    <div class="grid-3" style="margin-top:28px">
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Goal</h3>
+        <p>Automatically classify chest CT scans into four categories — the three main non-small cell carcinoma subtypes plus normal — to support earlier diagnosis.</p>
+      </div>
+      <div class="card teal">
+        <div class="icon">🔬</div>
+        <h3>Approach</h3>
+        <p>Image enhancement (median filtering, HE, CLAHE, morphology) and data augmentation applied before training one custom Enhanced CNN and five pre-trained backbones.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Outcome</h3>
+        <p>The custom Enhanced CNN reached 100% testing accuracy with 99.2% precision and 98.0% recall, outperforming every pre-trained baseline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIPELINE ============ -->
+<section id="pipeline">
+  <div class="container">
+    <div class="section-label">Methodology</div>
+    <h2>The end-to-end pipeline</h2>
+    <p class="section-intro">
+      The study's workflow runs from raw CT images through enhancement, preprocessing, and
+      model training to classification. CT images often suffer from noise, low contrast, and
+      blurring — typically linked to low radiation doses — so a dedicated image-enhancement stage
+      precedes anything else.
+    </p>
+
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="step-num">1</div>
+        <h4>Data loading</h4>
+        <p>1,000 chest CT images from the Kaggle “Chest CT-Scan Images” dataset, in four labeled classes: adenocarcinoma (338), large cell carcinoma (187), squamous cell carcinoma (260), normal (215).</p>
+        <div class="pipe-arrow">→</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">2</div>
+        <h4>Image enhancement</h4>
+        <p>Median filtering for noise reduction, then Histogram Equalization and CLAHE for contrast, plus morphological dilation/erosion to sharpen features and refine edges.</p>
+        <div class="pipe-arrow">→</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">3</div>
+        <h4>Preprocessing &amp; augmentation</h4>
+        <p>Images resized to 224×224, pixel values rescaled to 0–1, and augmented with horizontal/vertical flips and 20% shear to grow diversity and curb overfitting.</p>
+        <div class="pipe-arrow">→</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">4</div>
+        <h4>Training &amp; evaluation</h4>
+        <p>Six models trained with the Adam optimizer and categorical cross-entropy loss (up to 150 epochs, early stopping at patience 20), then compared on the held-out test set.</p>
+      </div>
+    </div>
+    <p class="pipe-note">
+      Experiments were written in Python and executed on the Kaggle platform. The dataset was
+      randomly shuffled and split into training, testing, and validation sets.
+    </p>
+
+    <h3 style="margin-top:40px">Dataset split</h3>
+    <div class="split-strip" role="img" aria-label="Dataset split: 70% training, 20% testing, 10% validating">
+      <div style="width:70%; background:#155e86">Training · 70%</div>
+      <div style="width:20%; background:#3d84ad">Testing · 20%</div>
+      <div style="width:10%; background:#7fb3cc">Validating · 10%</div>
+    </div>
+    <div class="split-legend">
+      <span><span class="dot" style="background:#155e86"></span>613 images</span>
+      <span><span class="dot" style="background:#3d84ad"></span>315 images</span>
+      <span><span class="dot" style="background:#7fb3cc"></span>72 images</span>
+    </div>
+
+    <h3 style="margin-top:40px">Image-enhancement techniques</h3>
+    <div class="tech-list" style="margin-top:16px">
+      <div class="tech-item">
+        <span class="tag">MF</span>
+        <p><b>Median Filter</b> — replaces abnormal pixel values with the median of surrounding pixels, removing salt-and-pepper and Gaussian noise.</p>
+      </div>
+      <div class="tech-item">
+        <span class="tag">HE</span>
+        <p><b>Histogram Equalization</b> — redistributes pixel values to widen the dynamic range, improving contrast and visibility in low-contrast CT scans.</p>
+      </div>
+      <div class="tech-item">
+        <span class="tag">CLAHE</span>
+        <p><b>Contrast-Limited Adaptive HE</b> — divides the image into 8×8 blocks and equalizes each locally, limiting amplification in homogeneous regions to avoid boosting noise.</p>
+      </div>
+      <div class="tech-item">
+        <span class="tag">MO</span>
+        <p><b>Morphological Operators</b> — dilation fills small gaps and boosts feature visibility; erosion removes small artifacts, leaving substantive structures for edge detection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELS ============ -->
+<section id="models">
+  <div class="container">
+    <div class="section-label">Models</div>
+    <h2>Six architectures, one task</h2>
+    <p class="section-intro">
+      Two experiments were run: building the Enhanced CNN from scratch, and fine-tuning five
+      well-known pre-trained backbones. All models were compiled with the Adam optimizer and
+      categorical cross-entropy loss; most used a 224×224 input, while ConvNeXtSmall used 256×256.
+    </p>
+
+    <div class="grid-2">
+      <div class="card" style="border-left:4px solid var(--accent)">
+        <div class="icon" style="background:var(--accent); color:#fff">★</div>
+        <h3>The Enhanced CNN (custom)</h3>
+        <p>
+          An eight-layer classifier built from scratch:
+        </p>
+        <ul style="list-style:none; margin-top:10px; font-size:14px; color:var(--ink-soft)">
+          <li style="padding:5px 0; border-bottom:1px dashed var(--line)">① Conv 64 filters (3×3) + ReLU → max-pool 2×2</li>
+          <li style="padding:5px 0; border-bottom:1px dashed var(--line)">② Conv 32 filters (3×3) + ReLU → max-pool 2×2</li>
+          <li style="padding:5px 0; border-bottom:1px dashed var(--line)">③ Conv 32 filters (3×3) + ReLU → dropout 0.4</li>
+          <li style="padding:5px 0; border-bottom:1px dashed var(--line)">④ Dropout to further mitigate overfitting</li>
+          <li style="padding:5px 0; border-bottom:1px dashed var(--line)">⑤ Flatten to 1-D</li>
+          <li style="padding:5px 0; border-bottom:1px dashed var(--line)">⑥ Dense 256 + ReLU → dropout 0.4</li>
+          <li style="padding:5px 0; border-bottom:1px dashed var(--line)">⑦ Dense 128 + ReLU</li>
+          <li style="padding:5px 0">⑧ Dense 4 + SoftMax → class probabilities</li>
+        </ul>
+        <p style="margin-top:12px; font-size:13px">Input: (224, 224, 3) · Output: probability over the four classes</p>
+      </div>
+
+      <div style="display:grid; gap:14px">
+        <div class="card teal"><h3 style="font-size:15.5px">ConvNeXtSmall <small style="color:var(--muted); font-weight:400">(FAIR, 2022)</small></h3>
+          <p>Next-generation CNN with depth-wise separable convolutions; here extended with dropout, batch normalization, and dense layers. Input raised to 256×256.</p></div>
+        <div class="card teal"><h3 style="font-size:15.5px">VGG16 <small style="color:var(--muted); font-weight:400">(2014)</small></h3>
+          <p>16 weight layers (13 conv + 3 FC) of small 3×3 filters; simple and effective, well suited to smaller datasets. Initial layers frozen during fine-tuning.</p></div>
+        <div class="card teal"><h3 style="font-size:15.5px">ResNet50 <small style="color:var(--muted); font-weight:400">(Microsoft, 2015)</small></h3>
+          <p>50 layers with residual (shortcut) connections that solve vanishing gradients; 50 conv layers plus pooling and FC layers for classification.</p></div>
+        <div class="card teal"><h3 style="font-size:15.5px">InceptionV3 <small style="color:var(--muted); font-weight:400">(Google)</small></h3>
+          <p>92 layers of convolution, pooling, and concatenation (inception modules) that extract multi-scale features; early layers frozen.</p></div>
+        <div class="card teal"><h3 style="font-size:15.5px">EfficientNetB0 <small style="color:var(--muted); font-weight:400">(2019)</small></h3>
+          <p>High accuracy with low parameter count and compute — a strong choice for resource-constrained settings; modified with global average pooling and dropout.</p></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">Training configuration</h3>
+    <div class="table-wrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Hyperparameter</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Optimizer</td><td class="num">Adam</td></tr>
+          <tr><td>Loss function</td><td class="num">categorical_crossentropy</td></tr>
+          <tr><td>Metrics</td><td class="num">accuracy, precision, recall</td></tr>
+          <tr><td>Early stopping</td><td class="num">Enabled (patience = 20)</td></tr>
+          <tr><td>Maximum epochs</td><td class="num">150</td></tr>
+          <tr><td>Batch size</td><td class="num">32 (default)</td></tr>
+          <tr><td>Input size</td><td class="num">224×224 (ConvNeXtSmall: 256×256)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results">
+  <div class="container">
+    <div class="section-label">Results</div>
+    <h2>How the models compared</h2>
+    <p class="section-intro">
+      All six models were tested on the held-out test set (315 images). Performance was measured
+      with precision, recall, F1-score, and accuracy. The Enhanced CNN led on overall accuracy,
+      while VGG16 and EfficientNetB0 were the strongest pre-trained models.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th class="num">Precision</th>
+            <th class="num">Recall</th>
+            <th class="num">F1-Score</th>
+            <th class="num">Accuracy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Enhanced CNN <span class="badge">Best</span></td>
+            <td class="num best">99.2%</td>
+            <td class="num">98.0%</td>
+            <td class="num">98.4%</td>
+            <td class="num best">100%</td>
+          </tr>
+          <tr>
+            <td>EfficientNetB0</td>
+            <td class="num best">99.5%</td>
+            <td class="num best">99.2%</td>
+            <td class="num best">99.6%</td>
+            <td class="num">97.9%</td>
+          </tr>
+          <tr>
+            <td>VGG16</td>
+            <td class="num">99.1%</td>
+            <td class="num">98.4%</td>
+            <td class="num">99.6%</td>
+            <td class="num">99%</td>
+          </tr>
+          <tr>
+            <td>ResNet50</td>
+            <td class="num">93.1%</td>
+            <td class="num">76.4%</td>
+            <td class="num">85.2%</td>
+            <td class="num">94.5%</td>
+          </tr>
+          <tr>
+            <td>ConvNeXtSmall</td>
+            <td class="num">86.7%</td>
+            <td class="num">89.5%</td>
+            <td class="num">88.0%</td>
+            <td class="num">87%</td>
+          </tr>
+          <tr>
+            <td>InceptionV3</td>
+            <td class="num">48.5%</td>
+            <td class="num">93.2%</td>
+            <td class="num">77.1%</td>
+            <td class="num">76.9%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">
+      Values as reported by the authors (Table 4 of the paper). Bold marks the best value in each
+      column. Note the trade-offs: InceptionV3 has high recall (93.2%) but low precision (48.5%),
+      meaning it flags many images as cancerous — accurate at catching cases, but with more false alarms.
+    </p>
+
+    <h3 style="margin-top:44px">Testing accuracy, visualized</h3>
+    <div class="bars" style="margin-top:20px" id="accBars">
+      <div class="bar-row">
+        <span class="bar-label">Enhanced CNN</span>
+        <div class="bar-track"><div class="bar-fill top" data-w="100"></div></div>
+        <span class="bar-val top">100%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">VGG16</span>
+        <div class="bar-track"><div class="bar-fill" data-w="99"></div></div>
+        <span class="bar-val">99%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">EfficientNetB0</span>
+        <div class="bar-track"><div class="bar-fill" data-w="97.9"></div></div>
+        <span class="bar-val">97.9%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">ResNet50</span>
+        <div class="bar-track"><div class="bar-fill" data-w="94.5"></div></div>
+        <span class="bar-val">94.5%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">ConvNeXtSmall</span>
+        <div class="bar-track"><div class="bar-fill" data-w="87"></div></div>
+        <span class="bar-val">87%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">InceptionV3</span>
+        <div class="bar-track"><div class="bar-fill" data-w="76.9"></div></div>
+        <span class="bar-val">76.9%</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">Evaluation metrics</h3>
+    <p style="color:var(--ink-soft); font-size:15px; margin-top:8px">
+      The authors evaluated each model with a confusion matrix (true/false positives and
+      negatives) and four standard measures, defined as:
+    </p>
+    <div class="metric-defs" style="margin-top:18px">
+      <div class="metric-def">
+        <div class="mname">Accuracy</div>
+        <span class="formula">TP / (TP + FP)*</span>
+        <p>Proportion of correctly classified instances in the test set.</p>
+      </div>
+      <div class="metric-def">
+        <div class="mname">Recall</div>
+        <span class="formula">TP / (TP + FN)</span>
+        <p>Share of actual positive cases correctly identified — how many real cases are caught.</p>
+      </div>
+      <div class="metric-def">
+        <div class="mname">Precision</div>
+        <span class="formula">TP / (TP + FP)†</span>
+        <p>Share of positive predictions that are actually correct — the false-alarm rate.</p>
+      </div>
+      <div class="metric-def">
+        <div class="mname">F1-Score</div>
+        <span class="formula">2·P·R / (P + R)</span>
+        <p>Harmonic mean of precision and recall; a single balanced view of both.</p>
+      </div>
+    </div>
+    <p class="caption">
+      * As written in the paper. † The paper lists the same expression for both accuracy and
+      precision; the standard definitions shown here (accuracy = TP+TN over all predictions) are
+      what are conventionally reported.
+    </p>
+  </div>
+</section>
+
+<!-- ============ FIELD CONTEXT ============ -->
+<section id="context">
+  <div class="container">
+    <div class="section-label">Field context</div>
+    <h2>Where this fits in the research landscape</h2>
+    <p class="section-intro">
+      CNN-based classification of lung CT scans is an active field. Several recent studies have
+      used the same or similar Kaggle chest CT datasets and comparable architectures, so the
+      results below give a sense of the accuracy ranges the field has been reporting.
+    </p>
+
+    <div class="rel-list">
+      <div class="rel-item">
+        <div class="rname">Klangbunrueang et al., 2025 — <i>Informatics</i> (VGG16 vs. ResNet50, InceptionV3, MobileNetV2)</div>
+        <div class="rac">98.18%<small>Test accuracy · VGG16</small></div>
+        <div class="rfind">
+          Three-class task (normal / benign / malignant) on 1,097 CT images from 110 patients.
+          VGG16 outperformed ResNet50, InceptionV3, and MobileNetV2. The authors note dataset size
+          as a limitation and point to data augmentation, Grad-CAM interpretability, and 3D CNN /
+          Vision Transformer models as next steps.
+        </div>
+      </div>
+      <div class="rel-item">
+        <div class="rname">Lanjewar et al., 2023 — modified DenseNet201 + feature selection</div>
+        <div class="rac">100%<small>Accuracy · 95% avg (5-fold)</small></div>
+        <div class="rfind">
+          Same four-class task on the Kaggle chest CT dataset (1,000 images). Combined
+          DenseNet201 feature selection with ML classifiers; p-value &lt; 0.001.
+        </div>
+      </div>
+      <div class="rel-item">
+        <div class="rname">Ankoliya, 2024 — NFNets &amp; EfficientNetB4</div>
+        <div class="rac">96%<small>Accuracy · NFNets</small></div>
+        <div class="rfind">
+          Four-class classification (including the three carcinoma subtypes + normal) on 1,000 CT
+          images. Normalizer-Free Networks reached 96%, EfficientNetB4 94%.
+        </div>
+      </div>
+      <div class="rel-item">
+        <div class="rname">Alshamrani et al., 2024 — collaborative deep learning (CDL)</div>
+        <div class="rac">93.24%<small>Accuracy · CDL model</small></div>
+        <div class="rfind">
+          Distinguishing cancerous from non-cancerous nodules from limited data; CDL sub-model
+          refines a ResNet-50 network using six feature patches.
+        </div>
+      </div>
+      <div class="rel-item">
+        <div class="rname">Sohaib et al., 2023 — VGG16, InceptionV3, ResNet50</div>
+        <div class="rac">94.2%<small>Best reported · custom CNN</small></div>
+        <div class="rfind">
+          Same 1,000-image Kaggle dataset. Custom CNN 94.2%, InceptionV3 91.4%, ResNet50 91.4%,
+          VGG16 88.5% — a useful reminder that accuracy is architecture- and split-sensitive.
+        </div>
+      </div>
+    </div>
+
+    <div class="imp-grid" style="margin-top:32px">
+      <div class="imp-box good">
+        <h3>Consistent findings across studies</h3>
+        <ul>
+          <li>CNN-based classifiers routinely reach the high 90s or 100% on this kind of four-class CT benchmark.</li>
+          <li>Simple, strong backbones (VGG16, EfficientNet) remain competitive with newer architectures.</li>
+          <li>Image enhancement and data augmentation are widely adopted and credited with improving results.</li>
+        </ul>
+      </div>
+      <div class="imp-box caut">
+        <h3>Shared caveats the field flags</h3>
+        <ul>
+          <li>Dataset size (≈1,000 images) is repeatedly cited as the main limitation on generalization to new data.</li>
+          <li>Interpretability (e.g., Grad-CAM) is often absent, making it hard to see why a model decides what it does.</li>
+          <li>Move toward 3D CNNs, Vision Transformers, and larger multi-center datasets (e.g., LUNA16/25 for nodule detection) is the stated direction.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPLICATIONS ============ -->
+<section id="implications">
+  <div class="container">
+    <div class="section-label">Implications</div>
+    <h2>What it means — and what to keep in mind</h2>
+    <p class="section-intro">
+      The authors frame the work as a step toward AI-assisted tools that help clinicians detect
+      lung cancer earlier. A few takeaways capture the study's contribution and its limits.
+    </p>
+
+    <div class="takeaways">
+      <div class="takeaway">
+        <div class="tn">1</div>
+        <div>
+          <h4>Enhancement matters as much as architecture</h4>
+          <p>The study credits the combination of image enhancement (MF, HE, CLAHE, morphology) and the custom architecture with the jump to 100% test accuracy — suggesting preprocessing is a first-class contributor, not an afterthought.</p>
+        </div>
+      </div>
+      <div class="takeaway">
+        <div class="tn">2</div>
+        <div>
+          <h4>The custom Enhanced CNN beat every pre-trained backbone here</h4>
+          <p>On this specific dataset and split, a purpose-built eight-layer CNN outperformed ConvNeXt, VGG16, ResNet50, InceptionV3, and EfficientNetB0 — though VGG16 and EfficientNetB0 remained close (99% and 97.9%).</p>
+        </div>
+      </div>
+      <div class="takeaway">
+        <div class="tn">3</div>
+        <div>
+          <h4>Small dataset, strong headline — validation is the next hurdle</h4>
+          <p>1,000 images split 70/20/10 is a common but modest benchmark. The authors themselves call for larger, more realistic databases and better image quality before clinical deployment.</p>
+        </div>
+      </div>
+      <div class="takeaway">
+        <div class="tn">4</div>
+        <div>
+          <h4>Accuracy alone doesn't tell the whole clinical story</h4>
+          <p>Recall (catching real cases) and precision (avoiding false alarms) trade off across models — e.g., InceptionV3's 93.2% recall comes with only 48.5% precision. In a screening context both matter.</p>
+        </div>
+      </div>
+      <div class="takeaway">
+        <div class="tn">5</div>
+        <div>
+          <h4>This is a classification study, not a clinical diagnostic system</h4>
+          <p>Classifying 2D CT slices into subtypes is a research task. Real diagnosis involves 3D analysis, radiologist review, biopsy, and prospective validation — none of which are in scope here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section id="references" class="refs">
+  <div class="container">
+    <div class="section-label">References</div>
+    <h2>Sources</h2>
+    <p class="section-intro">
+      The primary source for this overview, plus a related study cited for field context.
+      All details (author names, metrics, dataset sizes) are taken directly from these papers.
+    </p>
+    <div class="ref-list">
+      <div class="ref">
+        <span class="rn">[1]</span>
+        <div>
+          <b>M.Q. Shatnawi, Q. Abuein, R. Al-Quraan.</b> “Deep learning-based approach to diagnose
+          lung cancer using CT-scan images.” <i>Intelligence-Based Medicine</i>, Vol. 11 (2025), 100188.
+          Jordan University of Science and Technology. Open access (CC BY 4.0).
+          DOI: 10.1016/j.ibmed.2024.100188
+        </div>
+      </div>
+      <div class="ref">
+        <span class="rn">[2]</span>
+        <div>
+          <b>R. Klangbunrueang, P. Pookduang, W. Chansanam, T. Lunrasri.</b> “AI-Powered Lung Cancer
+          Detection: Assessing VGG16 and CNN Architectures for CT Scan Image Classification.”
+          <i>Informatics</i>, 12(1), 18 (2025). Khon Kaen University. DOI: 10.3390/informatics12010018
+        </div>
+      </div>
+      <div class="ref">
+        <span class="rn">[3]</span>
+        <div>
+          <b>Mohammad Hany (dataset).</b> “Chest CT-Scan Images Dataset.” Kaggle.
+          1,000 chest CT images in four classes — the dataset used in [1] and several related studies.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:#dfe6f2">Deep Learning &amp; Lung Cancer Imaging</strong><br>
+        A neutral, educational overview of published research.
+      </div>
+      <a class="top-link" href="#top">Back to top ↑</a>
+    </div>
+    <p class="disclaimer">
+      This website is an informational summary of academic papers and is not medical advice.
+      It does not provide or substitute for diagnosis, treatment, or clinical guidance. Lung cancer
+      diagnosis requires evaluation by qualified medical professionals. The accuracy figures shown
+      are as reported by the original authors on their specific test sets and do not imply
+      real-world clinical performance.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function () {
+    nav.classList.toggle('open');
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { nav.classList.remove('open'); });
+  });
+
+  // Animate accuracy bars when scrolled into view
+  var bars = document.getElementById('accBars');
+  function animateBars() {
+    bars.querySelectorAll('.bar-fill').forEach(function (bar) {
+      bar.style.width = bar.getAttribute('data-w') + '%';
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animateBars(); io.disconnect(); }
+      });
+    }, { threshold: 0.3 });
+    io.observe(bars);
+  } else {
+    animateBars();
+  }
+</script>
+
+</body>
+</html>
