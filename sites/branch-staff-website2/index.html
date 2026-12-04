@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Eleven Branch Staff Summary</title>
+<style>
+  :root{
+    --green:#009A44;
+    --green-dark:#007533;
+    --green-light:#E5F5EC;
+    --black:#000000;
+    --white:#FFFFFF;
+    --gray:#5a5a5a;
+    --gray-light:#f4f4f4;
+    --gray-border:#e2e2e2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--gray-light);
+    color:var(--black);
+    line-height:1.5;
+  }
+  header{
+    background:var(--black);
+    color:var(--white);
+    padding:0;
+  }
+  .brand-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    border-bottom:3px solid var(--green);
+  }
+  .logo{display:flex;align-items:center;gap:14px;}
+  .logo-badge{
+    background:var(--green);color:var(--white);
+    font-weight:800;font-size:1.5rem;letter-spacing:1px;
+    padding:8px 16px;border-radius:8px;
+    text-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .logo-text{font-size:1.05rem;color:#fff;font-weight:600;}
+  .logo-text small{display:block;font-size:.72rem;color:#c9c9c9;font-weight:400;}
+  .header-title{
+    padding:26px 28px 30px;
+  }
+  .header-title h1{font-size:1.9rem;font-weight:800;}
+  .header-title p{color:#d0d0d0;margin-top:6px;font-size:.98rem;}
+  .green-accent{color:var(--green);}
+  .container{max-width:1320px;margin:0 auto;padding:24px 20px 60px;}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;}
+  .stat{
+    background:var(--white);border:1px solid var(--gray-border);
+    border-top:4px solid var(--green);
+    border-radius:10px;padding:16px 18px;
+  }
+  .stat .num{font-size:1.9rem;font-weight:800;color:var(--black);}
+  .stat .lbl{font-size:.82rem;color:var(--gray);margin-top:2px;}
+  .stat.green .num{color:var(--green-dark);}
+
+  /* Toolbar */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+    background:var(--white);border:1px solid var(--gray-border);
+    border-radius:10px;padding:14px 16px;margin-bottom:16px;
+  }
+  .search{
+    flex:1 1 260px;position:relative;
+  }
+  .search input{
+    width:100%;padding:11px 14px 11px 38px;
+    border:1px solid var(--gray-border);border-radius:8px;
+    font-size:.95rem;outline:none;
+  }
+  .search input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-light);}
+  .search .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:1rem;}
+  select{
+    padding:11px 14px;border:1px solid var(--gray-border);border-radius:8px;
+    font-size:.9rem;background:var(--white);cursor:pointer;outline:none;min-width:150px;
+  }
+  select:focus{border-color:var(--green);}
+  .btn{
+    padding:11px 18px;border:none;border-radius:8px;cursor:pointer;
+    font-size:.92rem;font-weight:700;transition:.15s;
+  }
+  .btn-green{background:var(--green);color:var(--white);}
+  .btn-green:hover{background:var(--green-dark);}
+  .btn-dark{background:var(--black);color:var(--white);}
+  .btn-dark:hover{background:#1c1c1c;}
+  .count-label{font-size:.88rem;color:var(--gray);font-weight:600;white-space:nowrap;}
+
+  /* Table */
+  .table-wrap{
+    background:var(--white);border:1px solid var(--gray-border);
+    border-radius:10px;overflow:auto;max-height:72vh;
+  }
+  table{border-collapse:collapse;width:100%;min-width:1100px;font-size:.86rem;}
+  thead th{
+    position:sticky;top:0;background:var(--black);color:var(--white);
+    text-align:left;padding:12px 12px;font-size:.78rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;
+    cursor:pointer;user-select:none;z-index:5;
+  }
+  thead th:hover{background:#1f1f1f;}
+  thead th .arrow{color:var(--green);margin-left:5px;font-size:.7rem;}
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--gray-border);vertical-align:top;}
+  tbody tr:hover{background:var(--green-light);}
+  tbody tr:nth-child(even){background:#fafafa;}
+  tbody tr:nth-child(even):hover{background:var(--green-light);}
+  .num-cell{font-variant-numeric:tabular-nums;text-align:right;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.74rem;font-weight:700;white-space:nowrap;}
+  .b-luzon{background:#E8F0FE;color:#1a56db;}
+  .b-visayas{background:#FFF4E5;color:#b45309;}
+  .b-mindanao{background:#FCE8EC;color:#c02653;}
+  .t-flagship{background:var(--black);color:var(--white);}
+  .t-standard{background:var(--green);color:var(--white);}
+  .t-compact{background:#e6e6e6;color:#333;}
+  .t-kiosk{background:#d7f0e2;color:#007533;}
+  .c-a{background:#d7f0e2;color:#007533;}
+  .c-b{background:#e6e6e6;color:#333;}
+  .c-c{background:#fff0d6;color:#9a6b00;}
+  .c-d{background:#ffe0e0;color:#b02424;}
+  .mgr{font-weight:700;color:var(--black);}
+  .small{color:var(--gray);font-size:.78rem;}
+  footer{
+    background:var(--black);color:#cfcfcf;text-align:center;
+    padding:20px;font-size:.82rem;margin-top:10px;
+  }
+  footer b{color:var(--green);}
+  @media(max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .header-title h1{font-size:1.4rem;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-bar">
+    <div class="logo">
+      <div class="logo-badge">7-ELEVEN</div>
+      <div class="logo-text">Branch Network<small>Staff &amp; Management Summary</small></div>
+    </div>
+    <div class="logo-text" style="text-align:right;">Philippines Operations<small>88 branches nationwide</small></div>
+  </div>
+  <div class="header-title">
+    <h1>Branch Staff <span class="green-accent">Summary</span></h1>
+    <p>Store managers, staffing levels, store type and classifications for all 88 7-Eleven branches.</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat green"><div class="num" id="s-branches">88</div><div class="lbl">Branches</div></div>
+    <div class="stat green"><div class="num" id="s-staff">1,091</div><div class="lbl">Total Staff</div></div>
+    <div class="stat"><div class="num" id="s-avg">12.4</div><div class="lbl">Avg Staff / Branch</div></div>
+    <div class="stat"><div class="num" id="s-flag">13</div><div class="lbl">Flagship Stores</div></div>
+    <div class="stat"><div class="num" id="s-luzon">48</div><div class="lbl">Luzon</div></div>
+    <div class="stat"><div class="num" id="s-vis">26</div><div class="lbl">Visayas</div></div>
+    <div class="stat"><div class="num" id="s-min">14</div><div class="lbl">Mindanao</div></div>
+    <div class="stat"><div class="num" id="s-247">64</div><div class="lbl">Open 24/7</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <span class="icon">&#128269;</span>
+      <input id="q" type="text" placeholder="Search branch, city, manager, code..." autocomplete="off">
+    </div>
+    <select id="f-island">
+      <option value="">All Islands</option>
+      <option value="Luzon">Luzon</option>
+      <option value="Visayas">Visayas</option>
+      <option value="Mindanao">Mindanao</option>
+    </select>
+    <select id="f-type">
+      <option value="">All Store Types</option>
+      <option value="Flagship">Flagship</option>
+      <option value="Standard">Standard</option>
+      <option value="Compact">Compact</option>
+      <option value="Kiosk">Kiosk</option>
+    </select>
+    <select id="f-class">
+      <option value="">All Classifications</option>
+      <option value="A (top quartile)">A (top quartile)</option>
+      <option value="B">B</option>
+      <option value="C">C</option>
+      <option value="D">D</option>
+    </select>
+    <button class="btn btn-dark" onclick="resetFilters()">Reset</button>
+    <button class="btn btn-green" onclick="downloadCSV()">Download CSV</button>
+    <button class="btn btn-green" onclick="downloadJSON()">Download JSON</button>
+    <span class="count-label" id="count"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr id="head-row"></tr>
+      </thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <b>7-ELEVEN</b> &middot; Branch Staff Summary &middot; 88 branches &middot; Data from 7-11 Branch Directory (fictional) &middot; Generated 2026
+</footer>
+
+<script>
+const DATA = [{"number":1,"name":"Lapu-Lapu Square","full_name":"7-Eleven Lapu-Lapu Square","store_code":"PHM-2640","city":"Lapu-Lapu","region":"Central Visayas","island":"Visayas","manager":"Armand Quintos","manager_degree":"BS Accountancy","manager_years":2,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Flagship","sqm":220,"hours":"24/7","staff":9,"pos_lanes":2,"eat_in_seats":16,"opened":"2007-05-26","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-35-11"},{"number":2,"name":"Ozamiz Square","full_name":"7-Eleven Ozamiz Square","store_code":"PHV-4315","city":"Ozamiz","region":"Northern Mindanao","island":"Mindanao","manager":"Trisha Pascual","manager_degree":"BS Accountancy","manager_years":9,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":11,"pos_lanes":3,"eat_in_seats":0,"opened":"2019-02-02","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-95-81"},{"number":3,"name":"Ormoc Junction","full_name":"7-Eleven Ormoc Junction","store_code":"PHV-6063","city":"Ormoc","region":"Eastern Visayas","island":"Visayas","manager":"Anthony Sicat","manager_degree":"BS Psychology","manager_years":9,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Flagship","sqm":220,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":12,"pos_lanes":2,"eat_in_seats":16,"opened":"2010-06-10","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-93-97"},{"number":4,"name":"Tacloban Crossing","full_name":"7-Eleven Tacloban Crossing","store_code":"PHB-7769","city":"Tacloban","region":"Eastern Visayas","island":"Visayas","manager":"Jonah Dela Peña","manager_degree":"BS Industrial Engineering","manager_years":2,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Compact","sqm":85,"hours":"24/7","staff":16,"pos_lanes":4,"eat_in_seats":24,"opened":"2019-04-21","classification":"D","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-12-67"},{"number":5,"name":"Passi Square","full_name":"7-Eleven Passi Square","store_code":"PHC-7755","city":"Passi","region":"Western Visayas","island":"Visayas","manager":"Roderick Santos","manager_degree":"BS Communication Arts","manager_years":18,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Compact","sqm":85,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":17,"pos_lanes":2,"eat_in_seats":0,"opened":"2007-01-24","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-71-93"},{"number":6,"name":"Iloilo City Deck","full_name":"7-Eleven Iloilo City Deck","store_code":"PHS-2709","city":"Iloilo City","region":"Western Visayas","island":"Visayas","manager":"Juan Garcia","manager_degree":"BS Psychology","manager_years":18,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Standard","sqm":120,"hours":"24/7","staff":14,"pos_lanes":5,"eat_in_seats":0,"opened":"2020-01-19","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-20-93"},{"number":7,"name":"San Juan Corner","full_name":"7-Eleven San Juan Corner","store_code":"PHB-5524","city":"San Juan","region":"Metro Manila","island":"Luzon","manager":"Glenn Borja","manager_degree":"BS Applied Statistics","manager_years":14,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Flagship","sqm":220,"hours":"24/7","staff":18,"pos_lanes":4,"eat_in_seats":16,"opened":"2022-08-23","classification":"C","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-57-48"},{"number":8,"name":"Tagum View","full_name":"7-Eleven Tagum View","store_code":"PHM-9354","city":"Tagum","region":"Davao","island":"Mindanao","manager":"Gilbert Tayag","manager_degree":"BS Psychology","manager_years":5,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Standard","sqm":120,"hours":"24/7","staff":11,"pos_lanes":3,"eat_in_seats":24,"opened":"2012-01-24","classification":"B","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-93-34"},{"number":9,"name":"Roxas View","full_name":"7-Eleven Roxas View","store_code":"PHS-1452","city":"Roxas","region":"Western Visayas","island":"Visayas","manager":"Carlo Cruz","manager_degree":"BS Business Administration (Marketing Mgmt)","manager_years":14,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Standard","sqm":120,"hours":"24/7","staff":10,"pos_lanes":3,"eat_in_seats":0,"opened":"2014-02-20","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-12-12"},{"number":10,"name":"Marikina Deck","full_name":"7-Eleven Marikina Deck","store_code":"PHB-8381","city":"Marikina","region":"Metro Manila","island":"Luzon","manager":"Vicente Sarmiento","manager_degree":"BS Accountancy","manager_years":2,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Compact","sqm":85,"hours":"24/7","staff":12,"pos_lanes":3,"eat_in_seats":0,"opened":"2016-05-28","classification":"A (top quartile)","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-21-93"},{"number":11,"name":"Urdaneta Hub","full_name":"7-Eleven Urdaneta Hub","store_code":"PHS-2406","city":"Urdaneta","region":"Ilocos","island":"Luzon","manager":"Jocelyn Pascual","manager_degree":"BS Customs Administration","manager_years":5,"manager_program":"7-Eleven Category Management Workshop","store_type":"Standard","sqm":120,"hours":"5:00 AM – 1:00 AM (20 hrs)","staff":16,"pos_lanes":3,"eat_in_seats":8,"opened":"1999-02-09","classification":"A (top quartile)","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-46-52"},{"number":12,"name":"Tagaytay Crossing","full_name":"7-Eleven Tagaytay Crossing","store_code":"PHC-6108","city":"Tagaytay","region":"CALABARZON","island":"Luzon","manager":"Glenn Ybañez","manager_degree":"BS Food Technology","manager_years":7,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Compact","sqm":85,"hours":"24/7","staff":16,"pos_lanes":5,"eat_in_seats":16,"opened":"2010-10-20","classification":"D","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-58-14"},{"number":13,"name":"Naga Crossing","full_name":"7-Eleven Naga Crossing","store_code":"PHM-5988","city":"Naga","region":"Bicol","island":"Luzon","manager":"Juan Villanueva","manager_degree":"BS Accountancy","manager_years":8,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Compact","sqm":85,"hours":"24/7","staff":7,"pos_lanes":5,"eat_in_seats":8,"opened":"2012-09-08","classification":"C","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-90-61"},{"number":14,"name":"Cagayan de Oro Hub","full_name":"7-Eleven Cagayan de Oro Hub","store_code":"PHS-2664","city":"Cagayan de Oro","region":"Northern Mindanao","island":"Mindanao","manager":"Dennis Torres","manager_degree":"BS Economics","manager_years":4,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Compact","sqm":85,"hours":"24/7","staff":8,"pos_lanes":4,"eat_in_seats":0,"opened":"2005-01-23","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-24-25"},{"number":15,"name":"Sorsogon Hub","full_name":"7-Eleven Sorsogon Hub","store_code":"PHS-5276","city":"Sorsogon","region":"Bicol","island":"Luzon","manager":"Anthony Luna","manager_degree":"BS Economics","manager_years":11,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Compact","sqm":85,"hours":"24/7","staff":8,"pos_lanes":4,"eat_in_seats":0,"opened":"2022-02-07","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-78-47"},{"number":16,"name":"Daet Central","full_name":"7-Eleven Daet Central","store_code":"PHS-5156","city":"Daet","region":"Bicol","island":"Luzon","manager":"Melinda Dela Peña","manager_degree":"BS Industrial Engineering","manager_years":12,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Flagship","sqm":220,"hours":"24/7","staff":15,"pos_lanes":3,"eat_in_seats":12,"opened":"2014-01-19","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-30-36"},{"number":17,"name":"Urdaneta Square","full_name":"7-Eleven Urdaneta Square","store_code":"PHM-6756","city":"Urdaneta","region":"Ilocos","island":"Luzon","manager":"Nena Alcantara","manager_degree":"BS Legal Management","manager_years":14,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Standard","sqm":120,"hours":"24/7","staff":10,"pos_lanes":3,"eat_in_seats":16,"opened":"2021-12-11","classification":"C","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-82-82"},{"number":18,"name":"Calamba Park","full_name":"7-Eleven Calamba Park","store_code":"PHM-8854","city":"Calamba","region":"CALABARZON","island":"Luzon","manager":"Lorna Enriquez","manager_degree":"BS Food Technology","manager_years":5,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Flagship","sqm":220,"hours":"24/7","staff":15,"pos_lanes":4,"eat_in_seats":12,"opened":"2020-12-23","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-67-09"},{"number":19,"name":"Kalibo Point","full_name":"7-Eleven Kalibo Point","store_code":"PHM-7395","city":"Kalibo","region":"Western Visayas","island":"Visayas","manager":"Alfredo Galang","manager_degree":"BS Financial Management","manager_years":18,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Standard","sqm":120,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":9,"pos_lanes":2,"eat_in_seats":8,"opened":"2025-02-04","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-51-48"},{"number":20,"name":"Quezon City Heights","full_name":"7-Eleven Quezon City Heights","store_code":"PHM-2707","city":"Quezon City","region":"Metro Manila","island":"Luzon","manager":"Kathleen Sarmiento","manager_degree":"BS Communication Arts","manager_years":10,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Standard","sqm":120,"hours":"24/7","staff":16,"pos_lanes":3,"eat_in_seats":24,"opened":"2014-08-02","classification":"C","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-58-28"},{"number":21,"name":"Calamba View","full_name":"7-Eleven Calamba View","store_code":"PHC-7833","city":"Calamba","region":"CALABARZON","island":"Luzon","manager":"Wilfredo Concepcion","manager_degree":"BS Legal Management","manager_years":7,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Compact","sqm":85,"hours":"24/7","staff":17,"pos_lanes":3,"eat_in_seats":24,"opened":"2009-05-13","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-37-74"},{"number":22,"name":"Sorsogon Park","full_name":"7-Eleven Sorsogon Park","store_code":"PHC-2614","city":"Sorsogon","region":"Bicol","island":"Luzon","manager":"Nena Bacani","manager_degree":"BS Communication Arts","manager_years":7,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Standard","sqm":120,"hours":"24/7","staff":8,"pos_lanes":3,"eat_in_seats":16,"opened":"2022-06-08","classification":"D","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-48-44"},{"number":23,"name":"Naga Wing","full_name":"7-Eleven Naga Wing","store_code":"PHC-8018","city":"Naga","region":"Bicol","island":"Luzon","manager":"Roderick Cariaga","manager_degree":"BS Psychology","manager_years":6,"manager_program":"7-Eleven Category Management Workshop","store_type":"Standard","sqm":120,"hours":"24/7","staff":12,"pos_lanes":4,"eat_in_seats":0,"opened":"2011-10-04","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-83-09"},{"number":24,"name":"Legazpi Point","full_name":"7-Eleven Legazpi Point","store_code":"PHV-9129","city":"Legazpi","region":"Bicol","island":"Luzon","manager":"Dennis Cruz","manager_degree":"BS Accountancy","manager_years":13,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Standard","sqm":120,"hours":"24/7","staff":16,"pos_lanes":2,"eat_in_seats":0,"opened":"2023-06-02","classification":"D","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-82-55"},{"number":25,"name":"Naga View","full_name":"7-Eleven Naga View","store_code":"PHS-3207","city":"Naga","region":"Bicol","island":"Luzon","manager":"Liza Limjoco","manager_degree":"BS Applied Statistics","manager_years":14,"manager_program":"7-Eleven Category Management Workshop","store_type":"Standard","sqm":120,"hours":"24/7","staff":8,"pos_lanes":5,"eat_in_seats":8,"opened":"2016-01-13","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-48-37"},{"number":26,"name":"Roxas Crossing","full_name":"7-Eleven Roxas Crossing","store_code":"PHM-1156","city":"Roxas","region":"Western Visayas","island":"Visayas","manager":"Dennis Salazar","manager_degree":"BS Customs Administration","manager_years":3,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Standard","sqm":120,"hours":"24/7","staff":17,"pos_lanes":3,"eat_in_seats":12,"opened":"2003-09-27","classification":"D","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-30-26"},{"number":27,"name":"Ormoc Plaza","full_name":"7-Eleven Ormoc Plaza","store_code":"PHB-3635","city":"Ormoc","region":"Eastern Visayas","island":"Visayas","manager":"Beverly Pascual","manager_degree":"BS Entrepreneurship","manager_years":15,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Standard","sqm":120,"hours":"24/7","staff":8,"pos_lanes":3,"eat_in_seats":24,"opened":"2013-10-02","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-87-79"},{"number":28,"name":"Daet Crossing 2","full_name":"7-Eleven Daet Crossing 2","store_code":"PHS-9460","city":"Daet","region":"Bicol","island":"Luzon","manager":"Shirley Quintos","manager_degree":"BS Accountancy","manager_years":2,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Standard","sqm":120,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":18,"pos_lanes":4,"eat_in_seats":0,"opened":"1999-07-03","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-65-32"},{"number":29,"name":"Dagupan View","full_name":"7-Eleven Dagupan View","store_code":"PHV-8437","city":"Dagupan","region":"Ilocos","island":"Luzon","manager":"Carlo Zamora","manager_degree":"BS Customs Administration","manager_years":3,"manager_program":"7-Eleven Category Management Workshop","store_type":"Flagship","sqm":220,"hours":"6:00 AM – 12:00 MN (16 hrs)","staff":9,"pos_lanes":2,"eat_in_seats":12,"opened":"2013-10-07","classification":"C","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-33-80"},{"number":30,"name":"Tacloban Hub","full_name":"7-Eleven Tacloban Hub","store_code":"PHS-4542","city":"Tacloban","region":"Eastern Visayas","island":"Visayas","manager":"Beverly Manalastas","manager_degree":"BS Food Technology","manager_years":9,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Compact","sqm":85,"hours":"24/7","staff":9,"pos_lanes":2,"eat_in_seats":8,"opened":"2004-01-13","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-22-04"},{"number":31,"name":"Iligan Arcade","full_name":"7-Eleven Iligan Arcade","store_code":"PHC-1726","city":"Iligan","region":"Northern Mindanao","island":"Mindanao","manager":"Ana Torres","manager_degree":"BS Hospitality Management","manager_years":18,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Compact","sqm":85,"hours":"24/7","staff":16,"pos_lanes":3,"eat_in_seats":0,"opened":"2013-11-09","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-20-01"},{"number":32,"name":"Vigan Heights","full_name":"7-Eleven Vigan Heights","store_code":"PHV-9541","city":"Vigan","region":"Ilocos","island":"Luzon","manager":"Bryan Sicat","manager_degree":"BS Entrepreneurship","manager_years":8,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":17,"pos_lanes":4,"eat_in_seats":0,"opened":"2001-07-05","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-91-98"},{"number":33,"name":"Passi Row","full_name":"7-Eleven Passi Row","store_code":"PHB-8703","city":"Passi","region":"Western Visayas","island":"Visayas","manager":"Paolo Pascual","manager_degree":"BS Hospitality Management","manager_years":17,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Kiosk","sqm":45,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":9,"pos_lanes":3,"eat_in_seats":12,"opened":"2010-08-19","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-30-83"},{"number":34,"name":"Mati Deck","full_name":"7-Eleven Mati Deck","store_code":"PHV-8774","city":"Mati","region":"Davao","island":"Mindanao","manager":"Alfredo Nepomuceno","manager_degree":"BS Business Administration (Marketing Mgmt)","manager_years":13,"manager_program":"7-Eleven Category Management Workshop","store_type":"Standard","sqm":120,"hours":"24/7","staff":17,"pos_lanes":2,"eat_in_seats":0,"opened":"2007-03-21","classification":"C","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-56-96"},{"number":35,"name":"Roxas Park","full_name":"7-Eleven Roxas Park","store_code":"PHB-6383","city":"Roxas","region":"Western Visayas","island":"Visayas","manager":"Divina Salazar","manager_degree":"BS Applied Statistics","manager_years":2,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Kiosk","sqm":45,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":14,"pos_lanes":2,"eat_in_seats":16,"opened":"2000-10-27","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-67-75"},{"number":36,"name":"Tagum Crossing","full_name":"7-Eleven Tagum Crossing","store_code":"PHC-9584","city":"Tagum","region":"Davao","island":"Mindanao","manager":"Cristina Sicat","manager_degree":"BS Customs Administration","manager_years":14,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Flagship","sqm":220,"hours":"24/7","staff":11,"pos_lanes":2,"eat_in_seats":0,"opened":"1999-11-18","classification":"D","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-36-21"},{"number":37,"name":"Baliwag Hub","full_name":"7-Eleven Baliwag Hub","store_code":"PHM-3477","city":"Baliwag","region":"Central Luzon","island":"Luzon","manager":"Rosalie de la Cruz","manager_degree":"BS Applied Statistics","manager_years":5,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Compact","sqm":85,"hours":"24/7","staff":16,"pos_lanes":5,"eat_in_seats":24,"opened":"2007-11-08","classification":"C","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-88-20"},{"number":38,"name":"Antipolo Gate","full_name":"7-Eleven Antipolo Gate","store_code":"PHM-4323","city":"Antipolo","region":"CALABARZON","island":"Luzon","manager":"Beverly Panganiban","manager_degree":"BS Hotel & Restaurant Administration","manager_years":6,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Compact","sqm":85,"hours":"24/7","staff":9,"pos_lanes":3,"eat_in_seats":0,"opened":"2005-02-09","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-42-88"},{"number":39,"name":"Mati Hub","full_name":"7-Eleven Mati Hub","store_code":"PHV-5696","city":"Mati","region":"Davao","island":"Mindanao","manager":"Kathleen Tayag","manager_degree":"BS Economics","manager_years":2,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Compact","sqm":85,"hours":"24/7","staff":17,"pos_lanes":2,"eat_in_seats":20,"opened":"2020-10-10","classification":"B","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-69-93"},{"number":40,"name":"Bacolod Hub","full_name":"7-Eleven Bacolod Hub","store_code":"PHS-6921","city":"Bacolod","region":"Western Visayas","island":"Visayas","manager":"Dominador Bautista","manager_degree":"BS Accountancy","manager_years":2,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Compact","sqm":85,"hours":"5:00 AM – 1:00 AM (20 hrs)","staff":13,"pos_lanes":4,"eat_in_seats":0,"opened":"2008-04-27","classification":"C","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-34-48"},{"number":41,"name":"Davao City Station","full_name":"7-Eleven Davao City Station","store_code":"PHM-1481","city":"Davao City","region":"Davao","island":"Mindanao","manager":"Cheryl Galang","manager_degree":"BS Accountancy","manager_years":2,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Standard","sqm":120,"hours":"5:00 AM – 1:00 AM (20 hrs)","staff":7,"pos_lanes":2,"eat_in_seats":16,"opened":"2016-06-19","classification":"D","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-91-07"},{"number":42,"name":"Dagupan Corner","full_name":"7-Eleven Dagupan Corner","store_code":"PHV-6513","city":"Dagupan","region":"Ilocos","island":"Luzon","manager":"Maria Fernandez","manager_degree":"BS Customs Administration","manager_years":9,"manager_program":"Supply Chain Fundamentals (UP SSLP)","store_type":"Standard","sqm":120,"hours":"6:00 AM – 12:00 MN (16 hrs)","staff":11,"pos_lanes":4,"eat_in_seats":8,"opened":"2012-08-21","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-56-60"},{"number":43,"name":"Cebu City Hub","full_name":"7-Eleven Cebu City Hub","store_code":"PHB-9906","city":"Cebu City","region":"Central Visayas","island":"Visayas","manager":"Danilo Mercado","manager_degree":"BS Economics","manager_years":18,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Kiosk","sqm":45,"hours":"24/7","staff":7,"pos_lanes":3,"eat_in_seats":24,"opened":"2007-04-15","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-61-18"},{"number":44,"name":"San Fernando (La Union) Link","full_name":"7-Eleven San Fernando (La Union) Link","store_code":"PHV-9910","city":"San Fernando","region":"Ilocos","island":"Luzon","manager":"Rowena Umali","manager_degree":"BS Hotel & Restaurant Administration","manager_years":18,"manager_program":"7-Eleven Category Management Workshop","store_type":"Compact","sqm":85,"hours":"24/7","staff":7,"pos_lanes":4,"eat_in_seats":0,"opened":"2020-08-18","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-86-23"},{"number":45,"name":"Olongapo Park","full_name":"7-Eleven Olongapo Park","store_code":"PHC-7610","city":"Olongapo","region":"Central Luzon","island":"Luzon","manager":"Dennis Hipolito","manager_degree":"BS Economics","manager_years":8,"manager_program":"Supply Chain Fundamentals (UP SSLP)","store_type":"Compact","sqm":85,"hours":"24/7","staff":14,"pos_lanes":3,"eat_in_seats":24,"opened":"2016-10-18","classification":"B","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-54-23"},{"number":46,"name":"Dasmariñas Plaza","full_name":"7-Eleven Dasmariñas Plaza","store_code":"PHM-1757","city":"Dasmariñas","region":"CALABARZON","island":"Luzon","manager":"Melinda Borja","manager_degree":"BS Communication Arts","manager_years":8,"manager_program":"7-Eleven Category Management Workshop","store_type":"Standard","sqm":120,"hours":"24/7","staff":12,"pos_lanes":5,"eat_in_seats":0,"opened":"2014-06-16","classification":"A (top quartile)","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-20-88"},{"number":47,"name":"Vigan Central","full_name":"7-Eleven Vigan Central","store_code":"PHB-6593","city":"Vigan","region":"Ilocos","island":"Luzon","manager":"Dominador Aquino","manager_degree":"BS Communication Arts","manager_years":11,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Standard","sqm":120,"hours":"6:00 AM – 12:00 MN (16 hrs)","staff":16,"pos_lanes":4,"eat_in_seats":20,"opened":"2012-11-28","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-88-54"},{"number":48,"name":"Cebu City Point","full_name":"7-Eleven Cebu City Point","store_code":"PHC-6170","city":"Cebu City","region":"Central Visayas","island":"Visayas","manager":"Rosalie Katigbak","manager_degree":"BS Accountancy","manager_years":6,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":11,"pos_lanes":4,"eat_in_seats":0,"opened":"2009-07-15","classification":"C","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-15-27"},{"number":49,"name":"Lipa Station","full_name":"7-Eleven Lipa Station","store_code":"PHV-4744","city":"Lipa","region":"CALABARZON","island":"Luzon","manager":"Anthony Domingo","manager_degree":"BS Communication Arts","manager_years":16,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Standard","sqm":120,"hours":"24/7","staff":14,"pos_lanes":4,"eat_in_seats":0,"opened":"2015-12-11","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-74-68"},{"number":50,"name":"Laoag Crossing","full_name":"7-Eleven Laoag Crossing","store_code":"PHB-1655","city":"Laoag","region":"Ilocos","island":"Luzon","manager":"Renato Bacani","manager_degree":"BS Hospitality Management","manager_years":6,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":16,"pos_lanes":5,"eat_in_seats":12,"opened":"2009-11-06","classification":"D","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-24-47"},{"number":51,"name":"San Fernando Station","full_name":"7-Eleven San Fernando Station","store_code":"PHC-4290","city":"San Fernando","region":"Central Luzon","island":"Luzon","manager":"Melinda Bautista","manager_degree":"BS Applied Statistics","manager_years":13,"manager_program":"7-Eleven Category Management Workshop","store_type":"Standard","sqm":120,"hours":"24/7","staff":18,"pos_lanes":3,"eat_in_seats":24,"opened":"2013-02-13","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-37-11"},{"number":52,"name":"San Fernando (La Union) Square","full_name":"7-Eleven San Fernando (La Union) Square","store_code":"PHC-2070","city":"San Fernando","region":"Ilocos","island":"Luzon","manager":"Beverly de la Cruz","manager_degree":"BS Hospitality Management","manager_years":15,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Compact","sqm":85,"hours":"24/7","staff":18,"pos_lanes":3,"eat_in_seats":0,"opened":"2006-09-20","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-99-05"},{"number":53,"name":"Iloilo City Corner","full_name":"7-Eleven Iloilo City Corner","store_code":"PHV-5678","city":"Iloilo City","region":"Western Visayas","island":"Visayas","manager":"Noel Aquino","manager_degree":"BS Entrepreneurship","manager_years":15,"manager_program":"7-Eleven Category Management Workshop","store_type":"Standard","sqm":120,"hours":"24/7","staff":16,"pos_lanes":3,"eat_in_seats":0,"opened":"2008-04-02","classification":"C","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-13-12"},{"number":54,"name":"Ozamiz Station","full_name":"7-Eleven Ozamiz Station","store_code":"PHS-5707","city":"Ozamiz","region":"Northern Mindanao","island":"Mindanao","manager":"Danilo Concepcion","manager_degree":"BS Entrepreneurship","manager_years":2,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Flagship","sqm":220,"hours":"24/7","staff":8,"pos_lanes":4,"eat_in_seats":0,"opened":"2018-07-09","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-94-35"},{"number":55,"name":"Urdaneta Crossing","full_name":"7-Eleven Urdaneta Crossing","store_code":"PHV-8094","city":"Urdaneta","region":"Ilocos","island":"Luzon","manager":"Jonah Luna","manager_degree":"BS Food Technology","manager_years":15,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Standard","sqm":120,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":15,"pos_lanes":4,"eat_in_seats":20,"opened":"2012-06-28","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-93-68"},{"number":56,"name":"Olongapo Crossing","full_name":"7-Eleven Olongapo Crossing","store_code":"PHC-5697","city":"Olongapo","region":"Central Luzon","island":"Luzon","manager":"Paolo Navarro","manager_degree":"BS Accountancy","manager_years":10,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":13,"pos_lanes":2,"eat_in_seats":24,"opened":"2018-12-13","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-68-55"},{"number":57,"name":"Catbalogan View","full_name":"7-Eleven Catbalogan View","store_code":"PHM-1838","city":"Catbalogan","region":"Eastern Visayas","island":"Visayas","manager":"Anthony Fernandez","manager_degree":"BS Applied Statistics","manager_years":18,"manager_program":"Supply Chain Fundamentals (UP SSLP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":10,"pos_lanes":5,"eat_in_seats":16,"opened":"2020-02-06","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-29-19"},{"number":58,"name":"Ormoc View","full_name":"7-Eleven Ormoc View","store_code":"PHB-4654","city":"Ormoc","region":"Eastern Visayas","island":"Visayas","manager":"Marites Garcia","manager_degree":"BS Hotel & Restaurant Administration","manager_years":6,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Flagship","sqm":220,"hours":"24/7","staff":17,"pos_lanes":3,"eat_in_seats":0,"opened":"2015-04-13","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-57-68"},{"number":59,"name":"Manila Wing","full_name":"7-Eleven Manila Wing","store_code":"PHM-4395","city":"Manila","region":"Metro Manila","island":"Luzon","manager":"Cristina Santos","manager_degree":"BS Psychology","manager_years":10,"manager_program":"7-Eleven Category Management Workshop","store_type":"Standard","sqm":120,"hours":"24/7","staff":7,"pos_lanes":3,"eat_in_seats":20,"opened":"1999-07-06","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-89-45"},{"number":60,"name":"San Fernando (La Union) Central","full_name":"7-Eleven San Fernando (La Union) Central","store_code":"PHM-1934","city":"San Fernando","region":"Ilocos","island":"Luzon","manager":"Allan Pascual","manager_degree":"BS Food Technology","manager_years":17,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Standard","sqm":120,"hours":"24/7","staff":13,"pos_lanes":3,"eat_in_seats":16,"opened":"1998-10-13","classification":"D","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-77-31"},{"number":61,"name":"Marikina Park","full_name":"7-Eleven Marikina Park","store_code":"PHC-3608","city":"Marikina","region":"Metro Manila","island":"Luzon","manager":"Shirley Garcia","manager_degree":"BS Customs Administration","manager_years":17,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":12,"pos_lanes":2,"eat_in_seats":8,"opened":"2012-11-16","classification":"D","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-94-03"},{"number":62,"name":"Samal Row","full_name":"7-Eleven Samal Row","store_code":"PHC-5813","city":"Samal","region":"Davao","island":"Mindanao","manager":"Cheryl Ybañez","manager_degree":"BS Industrial Engineering","manager_years":10,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Flagship","sqm":220,"hours":"24/7","staff":17,"pos_lanes":2,"eat_in_seats":0,"opened":"2007-04-03","classification":"C","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-49-52"},{"number":63,"name":"Santa Rosa Wing","full_name":"7-Eleven Santa Rosa Wing","store_code":"PHC-8634","city":"Santa Rosa","region":"CALABARZON","island":"Luzon","manager":"Cristina Espiritu","manager_degree":"BS Industrial Engineering","manager_years":3,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Standard","sqm":120,"hours":"5:00 AM – 1:00 AM (20 hrs)","staff":11,"pos_lanes":3,"eat_in_seats":0,"opened":"2008-03-25","classification":"C","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-30-18"},{"number":64,"name":"Danao Crossing","full_name":"7-Eleven Danao Crossing","store_code":"PHS-7987","city":"Danao","region":"Central Visayas","island":"Visayas","manager":"Michelle Salazar","manager_degree":"BS Business Administration (Marketing Mgmt)","manager_years":9,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Flagship","sqm":220,"hours":"5:00 AM – 1:00 AM (20 hrs)","staff":13,"pos_lanes":3,"eat_in_seats":20,"opened":"2016-04-28","classification":"A (top quartile)","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-68-76"},{"number":65,"name":"Tagaytay View","full_name":"7-Eleven Tagaytay View","store_code":"PHM-9641","city":"Tagaytay","region":"CALABARZON","island":"Luzon","manager":"Ramon Borja","manager_degree":"BS Customs Administration","manager_years":18,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Standard","sqm":120,"hours":"24/7","staff":8,"pos_lanes":2,"eat_in_seats":24,"opened":"2025-07-18","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-75-52"},{"number":66,"name":"Cabanatuan Heights","full_name":"7-Eleven Cabanatuan Heights","store_code":"PHV-7959","city":"Cabanatuan","region":"Central Luzon","island":"Luzon","manager":"Liza Salazar","manager_degree":"BS Psychology","manager_years":12,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Standard","sqm":120,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":6,"pos_lanes":3,"eat_in_seats":0,"opened":"2014-04-15","classification":"B","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-29-44"},{"number":67,"name":"Marikina Loop","full_name":"7-Eleven Marikina Loop","store_code":"PHB-6124","city":"Marikina","region":"Metro Manila","island":"Luzon","manager":"Nena Enriquez","manager_degree":"BS Hospitality Management","manager_years":11,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Standard","sqm":120,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":10,"pos_lanes":3,"eat_in_seats":0,"opened":"1999-12-12","classification":"B","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-69-72"},{"number":68,"name":"Antipolo Wing","full_name":"7-Eleven Antipolo Wing","store_code":"PHV-3794","city":"Antipolo","region":"CALABARZON","island":"Luzon","manager":"Cristina Mendoza","manager_degree":"BS Legal Management","manager_years":10,"manager_program":"Lean Six Sigma Yellow Belt","store_type":"Standard","sqm":120,"hours":"24/7","staff":17,"pos_lanes":4,"eat_in_seats":8,"opened":"2010-11-16","classification":"C","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-82-32"},{"number":69,"name":"Batangas City Crossing","full_name":"7-Eleven Batangas City Crossing","store_code":"PHM-8143","city":"Batangas City","region":"CALABARZON","island":"Luzon","manager":"Cristina Nepomuceno","manager_degree":"BS Hotel & Restaurant Administration","manager_years":5,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Standard","sqm":120,"hours":"6:00 AM – 12:00 MN (16 hrs)","staff":8,"pos_lanes":5,"eat_in_seats":20,"opened":"2021-07-10","classification":"C","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-57-14"},{"number":70,"name":"Butuan Crossing","full_name":"7-Eleven Butuan Crossing","store_code":"PHM-6405","city":"Butuan","region":"Northern Mindanao","island":"Mindanao","manager":"Vicente Villanueva","manager_degree":"BS Industrial Engineering","manager_years":18,"manager_program":"Supply Chain Fundamentals (UP SSLP)","store_type":"Compact","sqm":85,"hours":"24/7","staff":9,"pos_lanes":4,"eat_in_seats":0,"opened":"2007-07-21","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-69-25"},{"number":71,"name":"Quezon City Corner","full_name":"7-Eleven Quezon City Corner","store_code":"PHV-8374","city":"Quezon City","region":"Metro Manila","island":"Luzon","manager":"Melinda Sicat","manager_degree":"BS Entrepreneurship","manager_years":17,"manager_program":"Supply Chain Fundamentals (UP SSLP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":18,"pos_lanes":3,"eat_in_seats":16,"opened":"1998-04-19","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-89-70"},{"number":72,"name":"Olongapo Terminal","full_name":"7-Eleven Olongapo Terminal","store_code":"PHC-3969","city":"Olongapo","region":"Central Luzon","island":"Luzon","manager":"Bryan Dela Peña","manager_degree":"BS Legal Management","manager_years":10,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Standard","sqm":120,"hours":"7:00 AM – 11:00 PM (16 hrs)","staff":8,"pos_lanes":5,"eat_in_seats":20,"opened":"2006-07-01","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-78-15"},{"number":73,"name":"Koronadal Point","full_name":"7-Eleven Koronadal Point","store_code":"PHV-5385","city":"Koronadal","region":"SOCCSKSARGEN","island":"Mindanao","manager":"Nena Reyes","manager_degree":"BS Hotel & Restaurant Administration","manager_years":17,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Standard","sqm":120,"hours":"24/7","staff":16,"pos_lanes":4,"eat_in_seats":8,"opened":"2023-07-16","classification":"A (top quartile)","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-66-39"},{"number":74,"name":"Catbalogan Loop 2","full_name":"7-Eleven Catbalogan Loop 2","store_code":"PHS-6057","city":"Catbalogan","region":"Eastern Visayas","island":"Visayas","manager":"Ernesto Concepcion","manager_degree":"BS Economics","manager_years":2,"manager_program":"Supply Chain Fundamentals (UP SSLP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":17,"pos_lanes":4,"eat_in_seats":8,"opened":"2021-11-02","classification":"C","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-28-29"},{"number":75,"name":"Catbalogan Wing","full_name":"7-Eleven Catbalogan Wing","store_code":"PHS-5125","city":"Catbalogan","region":"Eastern Visayas","island":"Visayas","manager":"Allan Hipolito","manager_degree":"BS Industrial Engineering","manager_years":11,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Compact","sqm":85,"hours":"24/7","staff":16,"pos_lanes":5,"eat_in_seats":0,"opened":"2003-05-04","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-44-69"},{"number":76,"name":"Passi Deck","full_name":"7-Eleven Passi Deck","store_code":"PHB-8516","city":"Passi","region":"Western Visayas","island":"Visayas","manager":"Grace Ocampo","manager_degree":"BS Legal Management","manager_years":11,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Standard","sqm":120,"hours":"6:00 AM – 12:00 MN (16 hrs)","staff":10,"pos_lanes":3,"eat_in_seats":0,"opened":"2011-12-03","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-53-16"},{"number":77,"name":"Passi Station","full_name":"7-Eleven Passi Station","store_code":"PHM-1203","city":"Passi","region":"Western Visayas","island":"Visayas","manager":"Carlo de la Cruz","manager_degree":"BS Communication Arts","manager_years":9,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Standard","sqm":120,"hours":"24/7","staff":7,"pos_lanes":4,"eat_in_seats":12,"opened":"2019-02-20","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-77-14"},{"number":78,"name":"Tacloban Square","full_name":"7-Eleven Tacloban Square","store_code":"PHM-1224","city":"Tacloban","region":"Eastern Visayas","island":"Visayas","manager":"Vicente Reyes","manager_degree":"BS Customs Administration","manager_years":10,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Flagship","sqm":220,"hours":"6:00 AM – 12:00 MN (16 hrs)","staff":11,"pos_lanes":3,"eat_in_seats":16,"opened":"2011-02-25","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-93-62"},{"number":79,"name":"San Fernando (La Union) Square 2","full_name":"7-Eleven San Fernando (La Union) Square 2","store_code":"PHB-7817","city":"San Fernando","region":"Ilocos","island":"Luzon","manager":"Dominador Pascual","manager_degree":"BS Accountancy","manager_years":5,"manager_program":"Supervisory Development Program (PhilNITS)","store_type":"Standard","sqm":120,"hours":"24/7","staff":11,"pos_lanes":5,"eat_in_seats":0,"opened":"2023-03-26","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-35-68"},{"number":80,"name":"San Fernando Heights","full_name":"7-Eleven San Fernando Heights","store_code":"PHS-4273","city":"San Fernando","region":"Central Luzon","island":"Luzon","manager":"Bong Aquino","manager_degree":"BS Financial Management","manager_years":3,"manager_program":"Supply Chain Fundamentals (UP SSLP)","store_type":"Compact","sqm":85,"hours":"24/7","staff":10,"pos_lanes":2,"eat_in_seats":0,"opened":"2016-12-02","classification":"D","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-59-82"},{"number":81,"name":"San Juan Heights","full_name":"7-Eleven San Juan Heights","store_code":"PHS-5452","city":"San Juan","region":"Metro Manila","island":"Luzon","manager":"Rowena Fernandez","manager_degree":"BS Food Technology","manager_years":5,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Standard","sqm":120,"hours":"24/7","staff":6,"pos_lanes":4,"eat_in_seats":8,"opened":"2022-03-17","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-57-53"},{"number":82,"name":"Parañaque Point","full_name":"7-Eleven Parañaque Point","store_code":"PHB-4627","city":"Parañaque","region":"Metro Manila","island":"Luzon","manager":"Wilfredo Castillo","manager_degree":"BS Financial Management","manager_years":14,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Compact","sqm":85,"hours":"5:00 AM – 1:00 AM (20 hrs)","staff":15,"pos_lanes":5,"eat_in_seats":0,"opened":"2014-11-11","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-45-38"},{"number":83,"name":"Kalibo Row","full_name":"7-Eleven Kalibo Row","store_code":"PHV-7774","city":"Kalibo","region":"Western Visayas","island":"Visayas","manager":"Ana Sarmiento","manager_degree":"BS Financial Management","manager_years":13,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Flagship","sqm":220,"hours":"24/7","staff":18,"pos_lanes":4,"eat_in_seats":24,"opened":"2021-02-23","classification":"A (top quartile)","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-77-73"},{"number":84,"name":"Angeles Row","full_name":"7-Eleven Angeles Row","store_code":"PHS-9176","city":"Angeles","region":"Central Luzon","island":"Luzon","manager":"Jocelyn Abad","manager_degree":"BS Psychology","manager_years":7,"manager_program":"7-Eleven Store Leadership Program Level III","store_type":"Compact","sqm":85,"hours":"24/7","staff":7,"pos_lanes":3,"eat_in_seats":0,"opened":"2018-11-03","classification":"C","distribution_center":"DC Luzon – Santa Rosa, Laguna","delivery_route":"RT-46-23"},{"number":85,"name":"Urdaneta Terminal 2","full_name":"7-Eleven Urdaneta Terminal 2","store_code":"PHM-6385","city":"Urdaneta","region":"Ilocos","island":"Luzon","manager":"Noel Manalastas","manager_degree":"BS Customs Administration","manager_years":8,"manager_program":"Retail Management Certification (Ateneo-RRP)","store_type":"Standard","sqm":120,"hours":"5:00 AM – 1:00 AM (20 hrs)","staff":10,"pos_lanes":2,"eat_in_seats":24,"opened":"1999-03-17","classification":"D","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-74-97"},{"number":86,"name":"Ozamiz Corner","full_name":"7-Eleven Ozamiz Corner","store_code":"PHC-6725","city":"Ozamiz","region":"Northern Mindanao","island":"Mindanao","manager":"Anthony Quintos","manager_degree":"BS Accountancy","manager_years":9,"manager_program":"Supply Chain Fundamentals (UP SSLP)","store_type":"Standard","sqm":120,"hours":"24/7","staff":12,"pos_lanes":3,"eat_in_seats":12,"opened":"2005-05-24","classification":"B","distribution_center":"DC Mindanao – Davao City","delivery_route":"RT-81-32"},{"number":87,"name":"Ozamiz Central","full_name":"7-Eleven Ozamiz Central","store_code":"PHM-2888","city":"Ozamiz","region":"Northern Mindanao","island":"Mindanao","manager":"Paolo Ordoñez","manager_degree":"BS Economics","manager_years":2,"manager_program":"7-Eleven Franchise Operations Bootcamp","store_type":"Standard","sqm":120,"hours":"24/7","staff":15,"pos_lanes":4,"eat_in_seats":0,"opened":"1998-09-24","classification":"B","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-39-39"},{"number":88,"name":"Mandaue Junction","full_name":"7-Eleven Mandaue Junction","store_code":"PHC-3538","city":"Mandaue","region":"Central Visayas","island":"Visayas","manager":"Glenn Rivera","manager_degree":"BS Hospitality Management","manager_years":7,"manager_program":"Food Safety & HACCP Level 2 Certification","store_type":"Kiosk","sqm":45,"hours":"6:00 AM – 12:00 MN (16 hrs)","staff":12,"pos_lanes":2,"eat_in_seats":20,"opened":"2004-03-08","classification":"C","distribution_center":"DC Visayas – Mandaue, Cebu","delivery_route":"RT-99-32"}];
+
+const COLS = [
+  {key:'number', label:'No.', cls:'num-cell'},
+  {key:'name', label:'Branch'},
+  {key:'store_code', label:'Store Code'},
+  {key:'city', label:'City'},
+  {key:'region', label:'Region'},
+  {key:'island', label:'Island', badge:'island'},
+  {key:'manager', label:'Manager'},
+  {key:'manager_degree', label:'Degree'},
+  {key:'manager_years', label:'Yrs Exp', cls:'num-cell'},
+  {key:'manager_program', label:'Program'},
+  {key:'store_type', label:'Store Type', badge:'type'},
+  {key:'staff', label:'Staff', cls:'num-cell'},
+  {key:'sqm', label:'sqm', cls:'num-cell'},
+  {key:'hours', label:'Hours'},
+  {key:'pos_lanes', label:'POS', cls:'num-cell'},
+  {key:'eat_in_seats', label:'Seats', cls:'num-cell'},
+  {key:'opened', label:'Opened'},
+  {key:'classification', label:'Class', badge:'class'},
+];
+
+let sortKey='number', sortDir=1;
+
+function badgeClass(val,type){
+  if(type==='island') return 'b-'+String(val).toLowerCase();
+  if(type==='type') return 't-'+String(val).toLowerCase();
+  if(type==='class') return 'c-'+String(val)[0].toLowerCase();
+  return '';
+}
+function cellHTML(r,c){
+  let v=r[c.key];
+  if(c.badge){
+    let label=(c.badge==='class')?String(v).replace(' (top quartile)','') : v;
+    return '<td'+(c.cls?' class="'+c.cls+'"':'')+'><span class="badge '+badgeClass(v,c.badge)+'">'+label+'</span></td>';
+  }
+  if(c.key==='manager') return '<td class="mgr">'+v+'</td>';
+  if(c.key==='manager_degree') return '<td class="small">'+v+'</td>';
+  return '<td'+(c.cls?' class="'+c.cls+'"':'')+'>'+v+'</td>';
+}
+
+function getFiltered(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const fi=document.getElementById('f-island').value;
+  const ft=document.getElementById('f-type').value;
+  const fc=document.getElementById('f-class').value;
+  return DATA.filter(r=>{
+    if(fi && r.island!==fi) return false;
+    if(ft && r.store_type!==ft) return false;
+    if(fc && r.classification!==fc) return false;
+    if(q){
+      const hay=[r.name,r.full_name,r.city,r.region,r.island,r.manager,r.store_code,r.manager_degree].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function sortRows(rows){
+  return rows.slice().sort((a,b)=>{
+    let x=a[sortKey], y=b[sortKey];
+    if(typeof x==='number' && typeof y==='number') return (x-y)*sortDir;
+    return String(x).localeCompare(String(y))*sortDir;
+  });
+}
+function render(){
+  const head=document.getElementById('head-row');
+  head.innerHTML=COLS.map(c=>{
+    const arrow=(sortKey===c.key)?(sortDir===1?'&#9650;':'&#9660;'):'';
+    return '<th data-key="'+c.key+'">'+c.label+'<span class="arrow">'+arrow+'</span></th>';
+  }).join('');
+  head.querySelectorAll('th').forEach(th=>{
+    th.onclick=()=>{
+      const k=th.dataset.key;
+      if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=1;}
+      render();
+    };
+  });
+  const rows=sortRows(getFiltered());
+  const body=document.getElementById('body');
+  body.innerHTML=rows.map(r=>'<tr>'+COLS.map(c=>cellHTML(r,c)).join('')+'</tr>').join('');
+  const shown=rows.length;
+  document.getElementById('count').textContent='Showing '+shown+' of '+DATA.length+' branches';
+}
+
+function downloadCSV(){
+  const rows=sortRows(getFiltered());
+  const cols=[
+    ['number','No.'],['name','Branch'],['store_code','Store Code'],['city','City'],['region','Region'],
+    ['island','Island'],['manager','Manager'],['manager_degree','Degree'],['manager_years','Years Exp'],
+    ['manager_program','Program'],['store_type','Store Type'],['staff','Staff'],['sqm','sqm'],
+    ['hours','Hours'],['pos_lanes','POS Lanes'],['eat_in_seats','Eat-in Seats'],['opened','Opened'],
+    ['classification','Classification']
+  ];
+  function esc(v){v=String(v==null?'':v); if(/[",\n]/.test(v)) return '"'+v.replace(/"/g,'""')+'"'; return v;}
+  let csv=cols.map(c=>esc(c[1])).join(',')+'\n';
+  rows.forEach(r=>{csv+=cols.map(c=>esc(r[c[0]])).join(',')+'\n';});
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  trigger(blob,'7eleven_branch_staff_summary.csv');
+}
+function downloadJSON(){
+  const rows=sortRows(getFiltered());
+  const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json;charset=utf-8;'});
+  trigger(blob,'7eleven_branch_staff_summary.json');
+}
+function trigger(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+function resetFilters(){
+  document.getElementById('q').value='';
+  document.getElementById('f-island').value='';
+  document.getElementById('f-type').value='';
+  document.getElementById('f-class').value='';
+  sortKey='number';sortDir=1;
+  render();
+}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('f-island').addEventListener('change',render);
+document.getElementById('f-type').addEventListener('change',render);
+document.getElementById('f-class').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
