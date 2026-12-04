@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Eleven vs Mighty Mart — Store Comparison</title>
+<style>
+  :root {
+    --green: #00994e;
+    --green-dark: #007a3e;
+    --red: #e60012;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e6e6e6;
+    --bg: #ffffff;
+    --soft: #f6faf7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { background: var(--green); color: #fff; }
+  .logo-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.18);
+  }
+  .logo { display: flex; align-items: baseline; gap: 10px; }
+  .logo .seven {
+    font-weight: 800; font-size: 30px; letter-spacing: -1px;
+    color: #fff;
+  }
+  .logo .eleven {
+    font-weight: 800; font-size: 30px; letter-spacing: -1px;
+    color: #ffe600;
+  }
+  .logo .amp { font-weight: 300; font-size: 18px; color: #fff; opacity: .7; }
+  .tag { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+  .hero { padding: 44px 0 40px; }
+  .hero h1 { font-size: 34px; font-weight: 800; letter-spacing: -.5px; }
+  .hero p { margin-top: 10px; font-size: 16px; max-width: 620px; opacity: .9; }
+
+  /* Sections */
+  section { padding: 48px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .kicker {
+    font-size: 12px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+  }
+  h2 { font-size: 26px; font-weight: 800; letter-spacing: -.4px; margin-bottom: 24px; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .card-head { padding: 16px 20px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+  .card-head.seven { background: var(--green); }
+  .card-head.mighty { background: var(--red); }
+  .card-head .name { font-size: 18px; font-weight: 800; }
+  .card-head .code { font-size: 12px; opacity: .85; letter-spacing: 1px; }
+  .card-body { padding: 8px 20px 16px; }
+  .row {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+  }
+  .row:last-child { border-bottom: none; }
+  .row .k { color: var(--muted); flex-shrink: 0; }
+  .row .v { font-weight: 600; text-align: right; }
+
+  /* Compare table */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead th {
+    text-align: left; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); padding: 10px 12px; border-bottom: 2px solid var(--ink);
+  }
+  thead th.seven { color: var(--green); }
+  thead th.mighty { color: var(--red); }
+  tbody td { padding: 13px 12px; border-bottom: 1px solid var(--line); }
+  tbody td:first-child { color: var(--muted); }
+  tbody td:not(:first-child) { font-weight: 700; }
+  tbody td.winner { color: var(--green); }
+  tbody td.mighty-win { color: var(--red); }
+
+  /* Timeline */
+  .timeline { list-style: none; border-left: 2px solid var(--green); margin-left: 6px; }
+  .timeline li { position: relative; padding: 0 0 26px 26px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -7px; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--green); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--green);
+  }
+  .timeline .yr { font-weight: 800; color: var(--red); font-size: 15px; }
+  .timeline .txt { font-size: 14.5px; margin-top: 2px; }
+
+  /* Big numbers */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 18px 16px; text-align: center; }
+  .stat .num { font-size: 28px; font-weight: 800; letter-spacing: -.5px; }
+  .stat.seven .num { color: var(--green); }
+  .stat.mighty .num { color: var(--red); }
+  .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* Venn note */
+  .overlap {
+    display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px;
+  }
+  .overlap .circle {
+    width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 15px; flex-shrink: 0;
+  }
+  .overlap .c7 { background: var(--green); }
+  .overlap .cm { background: var(--red); }
+  .overlap .mid { text-align: center; }
+  .overlap .mid .big { font-size: 30px; font-weight: 800; color: var(--ink); }
+  .overlap .mid .sub { font-size: 13px; color: var(--muted); }
+  .overlap .txt { flex: 1; min-width: 220px; font-size: 14px; }
+
+  footer { background: var(--ink); color: #fff; padding: 30px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+  footer .src { opacity: .65; max-width: 560px; }
+  footer .brand { font-weight: 800; }
+  footer .brand .y { color: #ffe600; }
+
+  @media (max-width: 680px) {
+    .cards { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 27px; }
+    thead th, tbody td { padding: 10px 8px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo-row">
+      <div class="logo">
+        <span class="seven">7-</span><span class="eleven">Eleven</span>
+        <span class="amp">vs</span>
+        <span class="seven" style="color:#fff">Mighty&nbsp;Mart</span>
+      </div>
+      <span class="tag">Store Comparison</span>
+    </div>
+    <div class="hero">
+      <h1>Two convenience stores, side by side</h1>
+      <p>A minimal head-to-head of the <strong>7-Eleven San Juan Corner</strong> flagship (PHB-5524) and its rival <strong>Mighty Mart</strong> (MM-STORE-001) — both in Metro Manila, using their December 4, 2026 inventory workbooks.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Store profiles -->
+  <section>
+    <div class="kicker">The Stores</div>
+    <h2>Profile at a glance</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-head seven">
+          <span class="name">7-Eleven</span>
+          <span class="code">SE7-STORE-001 · PHB-5524</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><span class="k">Location</span><span class="v">70 Aguinaldo Hwy., San Juan, Metro Manila</span></div>
+          <div class="row"><span class="k">Type</span><span class="v">Flagship · 220 sqm</span></div>
+          <div class="row"><span class="k">Hours</span><span class="v">24/7</span></div>
+          <div class="row"><span class="k">Opened</span><span class="v">Aug 23, 2022</span></div>
+          <div class="row"><span class="k">Staff</span><span class="v">18</span></div>
+          <div class="row"><span class="k">POS lanes</span><span class="v">4</span></div>
+          <div class="row"><span class="k">Eat-in seats</span><span class="v">16</span></div>
+          <div class="row"><span class="k">Manager</span><span class="v">Glenn Borja (branch) · Maria Santos (store)</span></div>
+          <div class="row"><span class="k">Distribution</span><span class="v">DC Visayas – Mandaue, Cebu</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head mighty">
+          <span class="name">Mighty Mart</span>
+          <span class="code">MM-STORE-001</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><span class="k">Location</span><span class="v">456 Katipunan Ave, Quezon City, Metro Manila</span></div>
+          <div class="row"><span class="k">Type</span><span class="v">Rival convenience store</span></div>
+          <div class="row"><span class="k">Hours</span><span class="v">6:00 AM – 12:00 MN</span></div>
+          <div class="row"><span class="k">Opened</span><span class="v">—</span></div>
+          <div class="row"><span class="k">Staff</span><span class="v">—</span></div>
+          <div class="row"><span class="k">POS lanes</span><span class="v">—</span></div>
+          <div class="row"><span class="k">Eat-in seats</span><span class="v">—</span></div>
+          <div class="row"><span class="k">Manager</span><span class="v">—</span></div>
+          <div class="row"><span class="k">Pricing</span><span class="v">Comparable to 7-Eleven, ±3–12% (never identical)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section>
+    <div class="kicker">By the Numbers</div>
+    <h2>Inventory &amp; sales KPIs</h2>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th class="seven">7-Eleven</th><th class="mighty">Mighty Mart</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Total SKUs</td><td class="winner">1,555</td><td>1,395</td></tr>
+        <tr><td>Active SKUs</td><td class="winner">1,510</td><td>1,378</td></tr>
+        <tr><td>Units on hand</td><td>77,609</td><td class="mighty-win">101,345</td></tr>
+        <tr><td>Stock value (₱)</td><td>2,727,742</td><td class="mighty-win">3,681,388</td></tr>
+        <tr><td>Retail value (₱)</td><td>4,102,995</td><td class="mighty-win">5,514,653</td></tr>
+        <tr><td>Units sold (30d)</td><td>74,513</td><td class="mighty-win">127,130*</td></tr>
+        <tr><td>Avg gross margin</td><td class="winner">33.6%</td><td>~33%</td></tr>
+        <tr><td>SKUs at reorder point</td><td>27</td><td class="mighty-win">3</td></tr>
+        <tr><td>Out-of-stock SKUs</td><td>1</td><td class="mighty-win">0</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:14px;">
+      * 7-Eleven figures come from its own dashboard (which also reports 30-day revenue of ₱4,002,580).
+      Mighty Mart's workbook has no revenue line, so its 30-day total is the sum of the category table
+      (127,130 units); stock and retail values are from its dashboard.
+    </p>
+
+    <div class="stats">
+      <div class="stat seven"><div class="num">1,555</div><div class="lbl">7-Eleven SKUs</div></div>
+      <div class="stat mighty"><div class="num">1,395</div><div class="lbl">Mighty Mart SKUs</div></div>
+      <div class="stat seven"><div class="num">1,116</div><div class="lbl">Products shared</div></div>
+      <div class="stat mighty"><div class="num">279</div><div class="lbl">Mighty Mart exclusives</div></div>
+    </div>
+  </section>
+
+  <!-- Overlap -->
+  <section>
+    <div class="kicker">Catalog Overlap</div>
+    <h2>What they share</h2>
+    <div class="overlap">
+      <div class="circle c7">7-Eleven</div>
+      <div class="mid">
+        <div class="big">1,116</div>
+        <div class="sub">shared SKUs<br>(80% of Mighty Mart's catalog)</div>
+      </div>
+      <div class="circle cm">Mighty Mart</div>
+      <div class="txt">
+        Eight out of ten of Mighty Mart's products are the same items 7-Eleven stocks — the two stores compete on the
+        same shelves, with prices set within a <strong>±3–12%</strong> band that is deliberately never identical.
+        The remaining <strong>279</strong> items are Mighty Mart exclusives.
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section>
+    <div class="kicker">A Short History</div>
+    <h2>7-Eleven in the Philippines</h2>
+    <ul class="timeline">
+      <li><div class="yr">1982</div><div class="txt">Philippine Seven Corporation (PSC) is registered with the SEC (Nov 23) and signs the master license to operate 7-Eleven stores in the country from Southland Corporation.</div></li>
+      <li><div class="yr">1984</div><div class="txt">The first 7-Eleven in the Philippines opens on Feb 29 at the corner of EDSA and Kamias Road, Quezon City.</div></li>
+      <li><div class="yr">1989</div><div class="txt">PSC posts its first annual profit, with 9 stores in operation.</div></li>
+      <li><div class="yr">1996–1998</div><div class="txt">PSC merges with affiliate Phil-Seven Properties Corp (1996), then lists on the PSE with an IPO (SEVN) at ₱4.40 in Feb 1998, by then running over 100 stores.</div></li>
+      <li><div class="yr">2000–2005</div><div class="txt">Taiwan-linked President Chain Store acquires 50.4% of PSC (2000); full-scale franchising launches in 2005, ending the year with 85 franchise stores.</div></li>
+      <li><div class="yr">2012–2013</div><div class="txt">The 711th store opens (2012) and the first Cebu store opens beyond Luzon; the 1,000th store opens in Mandaluyong (2013).</div></li>
+      <li><div class="yr">2015–2017</div><div class="txt">Expansion into Mindanao begins with Davao City (2015); the 2,000th store opens in Makati (2017).</div></li>
+      <li><div class="yr">2021</div><div class="txt">The 3,000th store opens in Meycauayan, Bulacan, along with the country's first 7-Eleven drive-thru.</div></li>
+      <li><div class="yr">2024</div><div class="txt">Celebrating 40 years in the Philippines, 7-Eleven opens its 4,000th store at Newport Circle, Pasay City.</div></li>
+      <li><div class="yr">Today</div><div class="txt">7-Eleven holds roughly an 86% share of the Philippine convenience-store market, with 4,000+ stores across Luzon, Visayas and Mindanao.</div></li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">7-<span class="y">Eleven</span> vs Mighty Mart</span>
+    <span class="src">Built from the store inventory workbooks (report date Dec 4, 2026 — synthetic/demo data) and the 7-Eleven Philippines corporate history. Mighty Mart staffing, POS and eat-in details are not listed in its workbook.</span>
+  </div>
+</footer>
+
+</body>
+</html>
