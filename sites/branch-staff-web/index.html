@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Eleven Branch Staff Summary</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    color: #333;
+    background: #f9f9f9;
+  }
+  h1 { color: #1F4E79; font-size: 1.5em; margin-bottom: 4px; }
+  .meta { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+  h2 { color: #1F4E79; font-size: 1.1em; margin-bottom: 12px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  th {
+    background: #1F4E79;
+    color: #fff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  td.num { text-align: right; }
+  th.num { text-align: right; }
+  tr.total td {
+    font-weight: bold;
+    background: #DDEBF7;
+    border-top: 2px solid #1F4E79;
+  }
+  tbody tr:hover td { background: #f0f6fc; }
+  .branches-section { margin-top: 36px; }
+  .island-group { margin-bottom: 20px; }
+  .island-group h3 {
+    font-size: 1em;
+    color: #1F4E79;
+    margin: 0 0 6px;
+  }
+  .branch-table { width: 100%; box-shadow: none; }
+  .branch-table th { padding: 6px 8px; font-size: 0.95em; }
+  .branch-table td { padding: 5px 8px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h1>7-Eleven Philippines &mdash; Branches and Staff by Island Group</h1>
+<p class="meta">Source: 7-11 Branch Directory (me4.db) &middot; Report date 2026-12-04 &middot; 88 branches</p>
+
+<h2>Island Group Summary</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Island Group</th>
+      <th class="num">Number of Branches</th>
+      <th class="num">Total Staff</th>
+      <th class="num">Avg Staff per Branch</th>
+      <th>Islands / Cities Included</th>
+    </tr>
+  </thead>
+  <tbody id="summary-body"></tbody>
+</table>
+
+<div class="branches-section">
+  <h2>Branch Detail (88 branches)</h2>
+  <div id="details"></div>
+</div>
+
+<script>
+const branchData = [
+  {island:"Luzon",region:"Bicol",city:"Daet",name:"7-Eleven Daet Central",staff:15},
+  {island:"Luzon",region:"Bicol",city:"Daet",name:"7-Eleven Daet Crossing 2",staff:18},
+  {island:"Luzon",region:"Bicol",city:"Legazpi",name:"7-Eleven Legazpi Point",staff:16},
+  {island:"Luzon",region:"Bicol",city:"Naga",name:"7-Eleven Naga Crossing",staff:7},
+  {island:"Luzon",region:"Bicol",city:"Naga",name:"7-Eleven Naga View",staff:8},
+  {island:"Luzon",region:"Bicol",city:"Naga",name:"7-Eleven Naga Wing",staff:12},
+  {island:"Luzon",region:"Bicol",city:"Sorsogon",name:"7-Eleven Sorsogon Hub",staff:8},
+  {island:"Luzon",region:"Bicol",city:"Sorsogon",name:"7-Eleven Sorsogon Park",staff:8},
+  {island:"Luzon",region:"CALABARZON",city:"Antipolo",name:"7-Eleven Antipolo Gate",staff:9},
+  {island:"Luzon",region:"CALABARZON",city:"Antipolo",name:"7-Eleven Antipolo Wing",staff:17},
+  {island:"Luzon",region:"CALABARZON",city:"Batangas City",name:"7-Eleven Batangas City Crossing",staff:8},
+  {island:"Luzon",region:"CALABARZON",city:"Calamba",name:"7-Eleven Calamba Park",staff:15},
+  {island:"Luzon",region:"CALABARZON",city:"Calamba",name:"7-Eleven Calamba View",staff:17},
+  {island:"Luzon",region:"CALABARZON",city:"Dasmariñas",name:"7-Eleven Dasmariñas Plaza",staff:12},
+  {island:"Luzon",region:"CALABARZON",city:"Lipa",name:"7-Eleven Lipa Station",staff:14},
+  {island:"Luzon",region:"CALABARZON",city:"Santa Rosa",name:"7-Eleven Santa Rosa Wing",staff:11},
+  {island:"Luzon",region:"CALABARZON",city:"Tagaytay",name:"7-Eleven Tagaytay Crossing",staff:16},
+  {island:"Luzon",region:"CALABARZON",city:"Tagaytay",name:"7-Eleven Tagaytay View",staff:8},
+  {island:"Luzon",region:"Central Luzon",city:"Angeles",name:"7-Eleven Angeles Row",staff:7},
+  {island:"Luzon",region:"Central Luzon",city:"Baliwag",name:"7-Eleven Baliwag Hub",staff:16},
+  {island:"Luzon",region:"Central Luzon",city:"Cabanatuan",name:"7-Eleven Cabanatuan Heights",staff:6},
+  {island:"Luzon",region:"Central Luzon",city:"Olongapo",name:"7-Eleven Olongapo Crossing",staff:13},
+  {island:"Luzon",region:"Central Luzon",city:"Olongapo",name:"7-Eleven Olongapo Park",staff:14},
+  {island:"Luzon",region:"Central Luzon",city:"Olongapo",name:"7-Eleven Olongapo Terminal",staff:8},
+  {island:"Luzon",region:"Central Luzon",city:"San Fernando",name:"7-Eleven San Fernando Heights",staff:10},
+  {island:"Luzon",region:"Central Luzon",city:"San Fernando",name:"7-Eleven San Fernando Station",staff:18},
+  {island:"Luzon",region:"Ilocos",city:"Dagupan",name:"7-Eleven Dagupan Corner",staff:11},
+  {island:"Luzon",region:"Ilocos",city:"Dagupan",name:"7-Eleven Dagupan View",staff:9},
+  {island:"Luzon",region:"Ilocos",city:"Laoag",name:"7-Eleven Laoag Crossing",staff:16},
+  {island:"Luzon",region:"Ilocos",city:"San Fernando",name:"7-Eleven San Fernando (La Union) Central",staff:13},
+  {island:"Luzon",region:"Ilocos",city:"San Fernando",name:"7-Eleven San Fernando (La Union) Link",staff:7},
+  {island:"Luzon",region:"Ilocos",city:"San Fernando",name:"7-Eleven San Fernando (La Union) Square",staff:18},
+  {island:"Luzon",region:"Ilocos",city:"San Fernando",name:"7-Eleven San Fernando (La Union) Square 2",staff:11},
+  {island:"Luzon",region:"Ilocos",city:"Urdaneta",name:"7-Eleven Urdaneta Crossing",staff:15},
+  {island:"Luzon",region:"Ilocos",city:"Urdaneta",name:"7-Eleven Urdaneta Hub",staff:16},
+  {island:"Luzon",region:"Ilocos",city:"Urdaneta",name:"7-Eleven Urdaneta Square",staff:10},
+  {island:"Luzon",region:"Ilocos",city:"Urdaneta",name:"7-Eleven Urdaneta Terminal 2",staff:10},
+  {island:"Luzon",region:"Ilocos",city:"Vigan",name:"7-Eleven Vigan Central",staff:16},
+  {island:"Luzon",region:"Ilocos",city:"Vigan",name:"7-Eleven Vigan Heights",staff:17},
+  {island:"Luzon",region:"Metro Manila",city:"Manila",name:"7-Eleven Manila Wing",staff:7},
+  {island:"Luzon",region:"Metro Manila",city:"Marikina",name:"7-Eleven Marikina Deck",staff:12},
+  {island:"Luzon",region:"Metro Manila",city:"Marikina",name:"7-Eleven Marikina Loop",staff:10},
+  {island:"Luzon",region:"Metro Manila",city:"Marikina",name:"7-Eleven Marikina Park",staff:12},
+  {island:"Luzon",region:"Metro Manila",city:"Parañaque",name:"7-Eleven Parañaque Point",staff:15},
+  {island:"Luzon",region:"Metro Manila",city:"Quezon City",name:"7-Eleven Quezon City Corner",staff:18},
+  {island:"Luzon",region:"Metro Manila",city:"Quezon City",name:"7-Eleven Quezon City Heights",staff:16},
+  {island:"Luzon",region:"Metro Manila",city:"San Juan",name:"7-Eleven San Juan Corner",staff:18},
+  {island:"Luzon",region:"Metro Manila",city:"San Juan",name:"7-Eleven San Juan Heights",staff:6},
+  {island:"Mindanao",region:"Davao",city:"Davao City",name:"7-Eleven Davao City Station",staff:7},
+  {island:"Mindanao",region:"Davao",city:"Mati",name:"7-Eleven Mati Deck",staff:17},
+  {island:"Mindanao",region:"Davao",city:"Mati",name:"7-Eleven Mati Hub",staff:17},
+  {island:"Mindanao",region:"Davao",city:"Samal",name:"7-Eleven Samal Row",staff:17},
+  {island:"Mindanao",region:"Davao",city:"Tagum",name:"7-Eleven Tagum Crossing",staff:11},
+  {island:"Mindanao",region:"Davao",city:"Tagum",name:"7-Eleven Tagum View",staff:11},
+  {island:"Mindanao",region:"Northern Mindanao",city:"Butuan",name:"7-Eleven Butuan Crossing",staff:9},
+  {island:"Mindanao",region:"Northern Mindanao",city:"Cagayan de Oro",name:"7-Eleven Cagayan de Oro Hub",staff:8},
+  {island:"Mindanao",region:"Northern Mindanao",city:"Iligan",name:"7-Eleven Iligan Arcade",staff:16},
+  {island:"Mindanao",region:"Northern Mindanao",city:"Ozamiz",name:"7-Eleven Ozamiz Central",staff:15},
+  {island:"Mindanao",region:"Northern Mindanao",city:"Ozamiz",name:"7-Eleven Ozamiz Corner",staff:12},
+  {island:"Mindanao",region:"Northern Mindanao",city:"Ozamiz",name:"7-Eleven Ozamiz Square",staff:11},
+  {island:"Mindanao",region:"Northern Mindanao",city:"Ozamiz",name:"7-Eleven Ozamiz Station",staff:8},
+  {island:"Mindanao",region:"SOCCSKSARGEN",city:"Koronadal",name:"7-Eleven Koronadal Point",staff:16},
+  {island:"Visayas",region:"Central Visayas",city:"Cebu City",name:"7-Eleven Cebu City Hub",staff:7},
+  {island:"Visayas",region:"Central Visayas",city:"Cebu City",name:"7-Eleven Cebu City Point",staff:11},
+  {island:"Visayas",region:"Central Visayas",city:"Danao",name:"7-Eleven Danao Crossing",staff:13},
+  {island:"Visayas",region:"Central Visayas",city:"Lapu-Lapu",name:"7-Eleven Lapu-Lapu Square",staff:9},
+  {island:"Visayas",region:"Central Visayas",city:"Mandaue",name:"7-Eleven Mandaue Junction",staff:12},
+  {island:"Visayas",region:"Eastern Visayas",city:"Catbalogan",name:"7-Eleven Catbalogan Loop 2",staff:17},
+  {island:"Visayas",region:"Eastern Visayas",city:"Catbalogan",name:"7-Eleven Catbalogan View",staff:10},
+  {island:"Visayas",region:"Eastern Visayas",city:"Catbalogan",name:"7-Eleven Catbalogan Wing",staff:16},
+  {island:"Visayas",region:"Eastern Visayas",city:"Ormoc",name:"7-Eleven Ormoc Junction",staff:12},
+  {island:"Visayas",region:"Eastern Visayas",city:"Ormoc",name:"7-Eleven Ormoc Plaza",staff:8},
+  {island:"Visayas",region:"Eastern Visayas",city:"Ormoc",name:"7-Eleven Ormoc View",staff:17},
+  {island:"Visayas",region:"Eastern Visayas",city:"Tacloban",name:"7-Eleven Tacloban Crossing",staff:16},
+  {island:"Visayas",region:"Eastern Visayas",city:"Tacloban",name:"7-Eleven Tacloban Hub",staff:9},
+  {island:"Visayas",region:"Eastern Visayas",city:"Tacloban",name:"7-Eleven Tacloban Square",staff:11},
+  {island:"Visayas",region:"Western Visayas",city:"Bacolod",name:"7-Eleven Bacolod Hub",staff:13},
+  {island:"Visayas",region:"Western Visayas",city:"Iloilo City",name:"7-Eleven Iloilo City Corner",staff:16},
+  {island:"Visayas",region:"Western Visayas",city:"Iloilo City",name:"7-Eleven Iloilo City Deck",staff:14},
+  {island:"Visayas",region:"Western Visayas",city:"Kalibo",name:"7-Eleven Kalibo Point",staff:9},
+  {island:"Visayas",region:"Western Visayas",city:"Kalibo",name:"7-Eleven Kalibo Row",staff:18},
+  {island:"Visayas",region:"Western Visayas",city:"Passi",name:"7-Eleven Passi Deck",staff:10},
+  {island:"Visayas",region:"Western Visayas",city:"Passi",name:"7-Eleven Passi Row",staff:9},
+  {island:"Visayas",region:"Western Visayas",city:"Passi",name:"7-Eleven Passi Square",staff:17},
+  {island:"Visayas",region:"Western Visayas",city:"Passi",name:"7-Eleven Passi Station",staff:7},
+  {island:"Visayas",region:"Western Visayas",city:"Roxas",name:"7-Eleven Roxas Crossing",staff:17},
+  {island:"Visayas",region:"Western Visayas",city:"Roxas",name:"7-Eleven Roxas Park",staff:14},
+  {island:"Visayas",region:"Western Visayas",city:"Roxas",name:"7-Eleven Roxas View",staff:10}
+];
+
+// Build summary from data
+const islands = ["Luzon", "Visayas", "Mindanao"];
+const summaryBody = document.getElementById("summary-body");
+const details = document.getElementById("details");
+
+let totalBranches = 0, totalStaff = 0;
+const summaryRows = islands.map(isl => {
+  const rows = branchData.filter(b => b.island === isl);
+  const nb = rows.length;
+  const staff = rows.reduce((s, b) => s + b.staff, 0);
+  totalBranches += nb;
+  totalStaff += staff;
+  const cities = [...new Set(rows.map(b => b.city))].sort();
+  return { isl, nb, staff, cities };
+});
+
+for (const s of summaryRows) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${s.isl}</td><td class="num">${s.nb}</td><td class="num">${s.staff}</td><td class="num">${(s.staff/s.nb).toFixed(1)}</td><td>${s.cities.join(", ")}</td>`;
+  summaryBody.appendChild(tr);
+}
+const totRow = document.createElement("tr");
+totRow.className = "total";
+totRow.innerHTML = `<td>TOTAL</td><td class="num">${totalBranches}</td><td class="num">${totalStaff}</td><td class="num">${(totalStaff/totalBranches).toFixed(1)}</td><td>All ${totalBranches} branches across Luzon, Visayas, and Mindanao</td>`;
+summaryBody.appendChild(totRow);
+
+// Build branch detail tables
+for (const isl of islands) {
+  const rows = branchData.filter(b => b.island === isl);
+  let html = `<div class="island-group"><h3>--- ${isl} (${rows.length} branches) ---</h3>
+    <table class="branch-table"><thead><tr><th>Region</th><th>Branch Name</th><th>City</th><th class="num">Staff</th></tr></thead><tbody>`;
+  for (const b of rows) {
+    html += `<tr><td>${b.region}</td><td>${b.name}</td><td>${b.city}</td><td class="num">${b.staff}</td></tr>`;
+  }
+  const islStaff = rows.reduce((s, b) => s + b.staff, 0);
+  html += `<tr class="total"><td></td><td>TOTAL</td><td></td><td class="num">${islStaff}</td></tr>`;
+  html += `</tbody></table></div>`;
+  details.innerHTML += html;
+}
+</script>
+</body>
+</html>
