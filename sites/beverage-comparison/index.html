@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beverages: 7-Eleven vs Mighty Mart</title>
+<style>
+  :root{
+    --sev-green:#006747;      /* 7-Eleven signature green */
+    --sev-green-dark:#004d35;
+    --sev-green-light:#e8f5ef;
+    --sev-accent:#ffb81c;     /* 7-Eleven yellow accent */
+    --sev-orange:#ff6b00;     /* 7-Eleven orange accent */
+    --mm-purple:#5a3ea0;      /* Mighty Mart contrast color */
+    --mm-purple-light:#efeaf8;
+    --ink:#1c2b26;
+    --muted:#5f7068;
+    --line:#dbe7e0;
+    --bg:#f4f8f5;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(135deg,var(--sev-green) 0%,var(--sev-green-dark) 100%);
+    color:#fff;padding:44px 20px 40px;position:relative;overflow:hidden;
+  }
+  header::after{
+    content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,184,28,.28),transparent 70%);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;
+  }
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--sev-accent)}
+  header h1{font-size:38px;line-height:1.1;margin:18px 0 8px;letter-spacing:-.5px;position:relative;z-index:1}
+  header h1 .vs{color:var(--sev-accent);font-weight:800}
+  header p.sub{opacity:.9;max-width:640px;font-size:16px;position:relative;z-index:1}
+  .header-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;position:relative;z-index:1}
+  .meta-pill{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 16px;font-size:13px}
+  .meta-pill b{display:block;font-size:18px}
+
+  /* ---------- PH stores banner ---------- */
+  .store-banner{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:-26px;position:relative;z-index:2;
+  }
+  .store-card{
+    background:var(--card);border-radius:16px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,50,35,.10);
+    border-top:5px solid var(--sev-green);
+  }
+  .store-card .label{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .store-card .big{font-size:44px;font-weight:800;color:var(--sev-green);line-height:1.1;margin:4px 0 2px}
+  .store-card .big small{font-size:16px;color:var(--muted);font-weight:600}
+  .store-card .note{font-size:13.5px;color:var(--muted)}
+  .store-card.alt{border-top-color:var(--sev-accent)}
+  .store-card.alt .big{color:var(--sev-orange)}
+  .src{font-size:11.5px;color:#8a9a93;margin-top:10px}
+
+  /* ---------- section ---------- */
+  section{margin-top:44px}
+  h2{font-size:24px;margin-bottom:4px;color:var(--sev-green-dark)}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+
+  /* ---------- KPI cards ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .kpi{
+    background:var(--card);border-radius:14px;padding:20px;box-shadow:0 4px 14px rgba(0,50,35,.05);
+    border:1px solid var(--line);
+  }
+  .kpi .k-label{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:12px}
+  .kpi .row{display:flex;align-items:center;justify-content:space-between;padding:7px 0}
+  .kpi .row .val{font-size:19px;font-weight:700}
+  .kpi .row .val.sev{color:var(--sev-green)}
+  .kpi .row .val.mm{color:var(--mm-purple)}
+  .kpi .who{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);width:112px}
+  .kpi .who .chip{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+  .chip.sev{background:var(--sev-green)} .chip.mm{background:var(--mm-purple)}
+  .kpi .win{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:auto}
+  .win.sev{background:var(--sev-green-light);color:var(--sev-green)}
+  .win.mm{background:var(--mm-purple-light);color:var(--mm-purple)}
+  .win.tie{background:#eef2f0;color:var(--muted)}
+
+  /* ---------- side by side store cards ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .store-panel{border-radius:16px;padding:24px;color:#fff}
+  .store-panel.sev{background:linear-gradient(160deg,var(--sev-green),var(--sev-green-dark))}
+  .store-panel.mm{background:linear-gradient(160deg,#6b4bb5,var(--mm-purple))}
+  .store-panel h3{font-size:20px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .store-panel .logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:rgba(255,255,255,.2)}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{background:rgba(255,255,255,.13);border-radius:10px;padding:12px 14px}
+  .stat .n{font-size:22px;font-weight:800}
+  .stat .t{font-size:12px;opacity:.85}
+  .store-panel .foot{margin-top:14px;font-size:12.5px;opacity:.9}
+
+  /* ---------- bars ---------- */
+  .bar-block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+  .bar-block h3{font-size:16px;margin-bottom:4px}
+  .bar-block .hint{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .brow{margin-bottom:14px}
+  .brow .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+  .brow .top .name{font-weight:600}
+  .brow .top .nums{color:var(--muted)}
+  .track{height:20px;background:#edf3ef;border-radius:6px;overflow:hidden;position:relative}
+  .fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:700;min-width:0}
+  .fill.sev{background:linear-gradient(90deg,var(--sev-green),#0a8a63)}
+  .fill.mm{background:linear-gradient(90deg,#7b5cc9,var(--mm-purple))}
+
+  /* ---------- table ---------- */
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{background:var(--sev-green);color:#fff;text-align:left;padding:12px 16px;font-size:13px;font-weight:600}
+  thead th.r,td.r{text-align:right}
+  tbody td{padding:11px 16px;border-top:1px solid var(--line)}
+  tbody tr:nth-child(even){background:#fafcfa}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .pill.sev{background:var(--sev-green-light);color:var(--sev-green)}
+  .pill.mm{background:var(--mm-purple-light);color:var(--mm-purple)}
+  .pill.both{background:#eef2f0;color:var(--muted)}
+
+  /* ---------- takeaway ---------- */
+  .takeaway{background:var(--sev-green-light);border-left:5px solid var(--sev-green);border-radius:0 14px 14px 0;padding:22px 26px;margin-top:44px}
+  .takeaway h2{margin-bottom:10px}
+  .takeaway ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+  .takeaway li{position:relative;padding-left:26px;font-size:14.5px}
+  .takeaway li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:3px;background:var(--sev-green)}
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.7}
+
+  @media(max-width:720px){
+    .kpi-grid,.duo,.store-banner,.takeaway ul{grid-template-columns:1fr}
+    header h1{font-size:28px}
+    .stat-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <span class="badge"><span class="dot"></span>Inventory Comparison &middot; Data as of 4 Dec 2026</span>
+    <h1>Beverages: <span style="color:#fff">7-Eleven</span> <span class="vs">vs</span> Mighty Mart</h1>
+    <p class="sub">A side-by-side look at the Beverages category across both stores &mdash; range, stock value, margin and sales velocity.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 7-Eleven PH store count -->
+  <div class="store-banner">
+    <div class="store-card">
+      <div class="label">7-Eleven stores in the Philippines</div>
+      <div class="big">4,650 <small>stores</small></div>
+      <div class="note">Current count as of the first half of 2026, up from 4,200 a year earlier.</div>
+      <div class="src">Source: web &mdash; Philippine Seven Corp (PSC), 2026</div>
+    </div>
+    <div class="store-card alt">
+      <div class="label">2026 expansion target</div>
+      <div class="big">5,000<small>+</small> <small>by year-end</small></div>
+      <div class="note">PSC is opening 500+ new stores in 2026; 182 were already added in 1H 2026, more than half in Visayas &amp; Mindanao.</div>
+      <div class="src">Source: web &mdash; Philippine Seven Corp investor days, 2026</div>
+    </div>
+  </div>
+
+  <!-- Store panels -->
+  <section>
+    <h2>The two stores</h2>
+    <p class="sec-sub">Beverage category at a glance.</p>
+    <div class="duo">
+      <div class="store-panel sev">
+        <h3><span class="logo">7-11</span>7-Eleven</h3>
+        <div class="stat-grid">
+          <div class="stat"><div class="n">295</div><div class="t">SKUs</div></div>
+          <div class="stat"><div class="n">16,068</div><div class="t">Units in stock</div></div>
+          <div class="stat"><div class="n">₱424,543</div><div class="t">Stock value</div></div>
+          <div class="stat"><div class="n">33.6%</div><div class="t">Avg. margin</div></div>
+          <div class="stat"><div class="n">14,908</div><div class="t">Units sold / 30d</div></div>
+          <div class="stat"><div class="n">₱598,290</div><div class="t">Revenue / 30d</div></div>
+        </div>
+        <div class="foot">10 sub-categories &middot; 3 SKUs flagged for reorder.</div>
+      </div>
+      <div class="store-panel mm">
+        <h3><span class="logo">MM</span>Mighty Mart</h3>
+        <div class="stat-grid">
+          <div class="stat"><div class="n">231</div><div class="t">SKUs</div></div>
+          <div class="stat"><div class="n">16,774</div><div class="t">Units in stock</div></div>
+          <div class="stat"><div class="n">₱465,836</div><div class="t">Stock value</div></div>
+          <div class="stat"><div class="n">32.1%</div><div class="t">Avg. margin</div></div>
+          <div class="stat"><div class="n">20,373</div><div class="t">Units sold / 30d</div></div>
+          <div class="stat"><div class="n">211 / 20</div><div class="t">Shared / exclusive SKUs</div></div>
+        </div>
+        <div class="foot">15 sub-categories &middot; 211 of 231 SKUs also stocked at 7-Eleven.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI comparison -->
+  <section>
+    <h2>Head-to-head</h2>
+    <p class="sec-sub">Where each store leads in the Beverages category.</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k-label">SKU range</div>
+        <div class="row"><span class="who"><span class="chip sev"></span>7-Eleven</span><span class="val sev">295</span><span class="win sev">Leads</span></div>
+        <div class="row"><span class="who"><span class="chip mm"></span>Mighty Mart</span><span class="val mm">231</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Units in stock</div>
+        <div class="row"><span class="who"><span class="chip sev"></span>7-Eleven</span><span class="val sev">16,068</span></div>
+        <div class="row"><span class="who"><span class="chip mm"></span>Mighty Mart</span><span class="val mm">16,774</span><span class="win mm">Leads</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Stock value (₱)</div>
+        <div class="row"><span class="who"><span class="chip sev"></span>7-Eleven</span><span class="val sev">424,543</span></div>
+        <div class="row"><span class="who"><span class="chip mm"></span>Mighty Mart</span><span class="val mm">465,836</span><span class="win mm">Leads</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Avg. gross margin</div>
+        <div class="row"><span class="who"><span class="chip sev"></span>7-Eleven</span><span class="val sev">33.6%</span><span class="win sev">Leads</span></div>
+        <div class="row"><span class="who"><span class="chip mm"></span>Mighty Mart</span><span class="val mm">32.1%</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Units sold / 30d</div>
+        <div class="row"><span class="who"><span class="chip sev"></span>7-Eleven</span><span class="val sev">14,908</span></div>
+        <div class="row"><span class="who"><span class="chip mm"></span>Mighty Mart</span><span class="val mm">20,373</span><span class="win mm">Leads</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Revenue / 30d (₱)</div>
+        <div class="row"><span class="who"><span class="chip sev"></span>7-Eleven</span><span class="val sev">598,290</span><span class="win sev">Leads</span></div>
+        <div class="row"><span class="who"><span class="chip mm"></span>Mighty Mart</span><span class="val mm">n/a&thinsp;*</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">*Mighty Mart 30-day revenue not reported in source data.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sub-category bars: SKU count -->
+  <section>
+    <h2>Range by sub-category</h2>
+    <p class="sec-sub">Number of SKUs per sub-category. 7-Eleven green, Mighty Mart purple.</p>
+
+    <div class="bar-block">
+      <h3>SKUs per sub-category</h3>
+      <div class="hint">7-Eleven carries a wider soft-drink and juice range; Mighty Mart splits coffee/tea/water into extra sub-categories.</div>
+      <div id="sku-bars"></div>
+    </div>
+
+    <div class="bar-block">
+      <h3>Stock value per sub-category (₱)</h3>
+      <div class="hint">Where each store commits the most capital.</div>
+      <div id="value-bars"></div>
+    </div>
+
+    <div class="bar-block">
+      <h3>Units sold in last 30 days</h3>
+      <div class="hint">Sales velocity by sub-category &mdash; Mighty Mart moves soft drinks and juices at a notably higher rate.</div>
+      <div id="sold-bars"></div>
+    </div>
+  </section>
+
+  <!-- Top sellers -->
+  <section>
+    <h2>Top 8 best-sellers (30 days)</h2>
+    <p class="sec-sub">Highest-moving beverage SKUs at each store.</p>
+    <div class="duo">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>7-Eleven</th><th class="r">₱/unit</th><th class="r">Margin</th><th class="r">Sold 30d</th></tr></thead>
+          <tbody id="top7"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mighty Mart</th><th class="r">₱/unit</th><th class="r">Margin</th><th class="r">Sold 30d</th></tr></thead>
+          <tbody id="topMM"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand presence -->
+  <section>
+    <h2>Top brands in Beverages</h2>
+    <p class="sec-sub">Brand SKU counts show where each store leans.</p>
+    <div class="duo">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><span class="pill sev">7-Eleven</span></th><th class="r">SKUs</th></tr></thead>
+          <tbody id="brand7"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><span class="pill mm">Mighty Mart</span></th><th class="r">SKUs</th></tr></thead>
+          <tbody id="brandMM"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Takeaways -->
+  <div class="takeaway">
+    <h2>Key takeaways</h2>
+    <ul>
+      <li><b>7-Eleven has the wider range</b> &mdash; 295 vs 231 SKUs, led by more soft drinks (60 vs 47) and juices (40 vs 32).</li>
+      <li><b>Mighty Mart is the faster mover</b> &mdash; 20,373 units sold in 30 days vs 14,908, driven by soft drinks (4,343 vs 2,839) and juices (2,939 vs 2,022).</li>
+      <li><b>7-Eleven earns the higher margin</b> &mdash; 33.6% vs 32.1% average, and generated ₱598,290 in 30-day beverage revenue.</li>
+      <li><b>Big overlap</b> &mdash; 211 of Mighty Mart's 231 beverage SKUs (91%) are also stocked at 7-Eleven; only 20 are exclusive to Mighty Mart.</li>
+      <li><b>Mighty Mart stocks more units</b> (16,774 vs 16,068) and a higher stock value (₱465,836 vs ₱424,543) despite fewer SKUs.</li>
+      <li><b>7-Eleven scale context</b> &mdash; the chain operates 4,650 stores in the Philippines (1H 2026) and targets 5,000+ by year-end 2026.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <b>Data sources.</b> Beverage figures: store inventory extracts (7-Eleven store inventory, v2 &mdash; formulas computed; Mighty Mart inventory), beverage category summaries, as of 4 Dec 2026. Store count: Philippine Seven Corporation web reporting, 2026 (4,650 stores 1H 2026; 500+ openings targeted in 2026 toward a 5,000+ year-end goal).<br>
+    <b>Notes.</b> 7-Eleven revenue/30d is taken from the category summary. Mighty Mart's 30-day revenue is not present in the source data and is therefore not shown. Mighty Mart's "Coffee/Tea/Water" rows include both the "(RTD)" labels and separate plain labels that appear in its inventory. All amounts in Philippine pesos (₱).
+  </footer>
+
+</div>
+
+<script>
+// ---------------- data ----------------
+// SKU / value / sold per sub-category, aligned by category name.
+// 7-Eleven categories
+const sevCats = {
+  'Soft Drinks':[60,82795,2839],
+  'Juices':[40,50633,2022],
+  'Bottled Water':[35,56375,1274],
+  'Milk & Dairy Drinks':[30,47423,1991],
+  'Beer':[30,41417,1448],
+  'Coffee (RTD)':[25,30513,1169],
+  'Tea (RTD)':[20,26398,1094],
+  'Spirits & Wine':[20,34231,997],
+  'Energy Drinks':[20,32671,1308],
+  'Powdered Drinks':[15,22087,766]
+};
+// Mighty Mart categories
+const mmCats = {
+  'Soft Drinks':[47,82958,4343],
+  'Juices':[32,63221,2939],
+  'Bottled Water':[25,53769,2064],
+  'Coffee (RTD)':[23,36040,2018],
+  'Milk & Dairy Drinks':[20,41795,1639],
+  'Beer':[18,40209,1341],
+  'Tea (RTD)':[16,30591,1329],
+  'Spirits & Wine':[12,38734,1465],
+  'Energy Drinks':[17,39729,1095],
+  'Powdered Drinks':[10,16600,934],
+  'Milk Drinks':[4,8288,475],
+  'Coffee':[2,4311,133],
+  'Water':[2,5013,271],
+  'Tea':[2,3533,183],
+  'Sports Drinks':[1,1044,144]
+};
+
+const top7 = [
+  ['Wilkins Chocolate Chip 500ml',54.92,27.2,151],
+  ['San Mig Coffee Sweet Can 240ml',67.69,29.1,151],
+  ['Alaska 100ml Pack',42.02,30.8,149],
+  ['Pepsi Bottle 1.5L',37.82,44.9,146],
+  ['Kopiko Salted Bottle 250ml',22.48,33.9,146],
+  ['Dutch Mill Chocolate Chip 200ml',38.21,34.3,138],
+  ['Nido Sour Cream 25g Sachet',18.00,39.2,136],
+  ['San Mig Light Can 330ml',66.20,24.6,134]
+];
+const topMM = [
+  ['Starbucks Bottle 250ml',33.39,13.6,180],
+  ['Minute Maid Chocolate Chip 250ml',15.73,44.6,179],
+  ['Coca-Cola Can 330ml',43.41,35.1,176],
+  ["Nature's Spring 1L",17.49,47.6,175],
+  ['Wilkins Sour Cream 500ml',29.98,54.8,174],
+  ['Zesto Zesty 250ml',18.46,33.2,174],
+  ['Bear Brand 250ml',42.75,39.0,172],
+  ['Royal Can 240ml',25.54,31.4,168]
+];
+const brand7 = [['San',13],['Mountain',12],['C2',11],['Sarsi',10],['Pepsi',10],['Coca-Cola',10],['Tang',9],['Sprite',9],['Royal',9],['Red',9]];
+const brandMM = [['San',9],['Pepsi',9],['Mountain',9],['Coca-Cola',9],['Sprite',8],['C2',8],['Tang',7],['Summit',7],['Nescafe',7],["Nature's",7]];
+
+// ---------------- helpers ----------------
+const fmt = n => n.toLocaleString('en-PH');
+const fmtP = n => '₱' + n.toLocaleString('en-PH');
+
+function mergedCategories(){
+  const keys = new Set([...Object.keys(sevCats), ...Object.keys(mmCats)]);
+  const rows = [];
+  keys.forEach(k=>{
+    rows.push({name:k, sev:sevCats[k], mm:mmCats[k]});
+  });
+  // order by max sku desc
+  rows.sort((a,b)=>{
+    const as=a.sev?a.sev[0]:0, bs=a.mm?a.mm[0]:0;
+    const bs2=b.sev?b.sev[0]:0, bm2=b.mm?b.mm[0]:0;
+    return Math.max(bs2,bm2) - Math.max(as,bs);
+  });
+  return rows;
+}
+
+function renderBars(id, idx, title){
+  const rows = mergedCategories();
+  const el = document.getElementById(id);
+  const max = Math.max(...rows.map(r=>Math.max(r.sev?r.sev[idx]:0, r.mm?r.mm[idx]:0)));
+  el.innerHTML = rows.map(r=>{
+    const sv = r.sev?r.sev[idx]:0, mv = r.mm?r.mm[idx]:0;
+    const svPct = max? (sv/max*100):0, mvPct = max? (mv/max*100):0;
+    const svLbl = idx===2? fmt(sv) : fmtP(sv);
+    const mvLbl = idx===2? fmt(mv) : fmtP(mv);
+    return `
+      <div class="brow">
+        <div class="top"><span class="name">${r.name}</span><span class="nums">7-Eleven ${svLbl} &middot; Mighty Mart ${mvLbl}</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <div class="track"><div class="fill sev" style="width:${svPct.toFixed(1)}%">${svPct>14?svLbl:''}</div></div>
+          <div class="track"><div class="fill mm" style="width:${mvPct.toFixed(1)}%">${mvPct>14?mvLbl:''}</div></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderTop(id, rows){
+  document.getElementById(id).innerHTML = rows.map(r=>`
+    <tr>
+      <td>${r[0]}</td>
+      <td class="r">₱${r[1].toFixed(2)}</td>
+      <td class="r">${r[2].toFixed(1)}%</td>
+      <td class="r"><b>${fmt(r[3])}</b></td>
+    </tr>`).join('');
+}
+
+function renderBrands(id, rows){
+  document.getElementById(id).innerHTML = rows.map(r=>`
+    <tr><td>${r[0]}</td><td class="r"><b>${r[1]}</b></td></tr>`).join('');
+}
+
+// ---------------- render ----------------
+renderBars('sku-bars',0);
+renderBars('value-bars',1);
+renderBars('sold-bars',2);
+renderTop('top7', top7);
+renderTop('topMM', topMM);
+renderBrands('brand7', brand7);
+renderBrands('brandMM', brandMM);
+</script>
+</body>
+</html>
