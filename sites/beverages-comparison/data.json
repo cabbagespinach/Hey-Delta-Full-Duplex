@@ -1,0 +1,934 @@
+{
+ "seven": {
+  "kpi": {
+   "skus": 295,
+   "units": 16068,
+   "stock_value": 424543.07,
+   "retail_value": 639215.1,
+   "avg_margin": 33.60240677966102,
+   "sold30": 14908
+  },
+  "ok": 292,
+  "reorder": 3,
+  "oos": 0,
+  "storage": [
+   {
+    "storage_type": "Ambient",
+    "skus": 295,
+    "sv": 424543.07
+   }
+  ],
+  "vat": [
+   {
+    "vat_class": "Yes",
+    "skus": 295
+   }
+  ]
+ },
+ "mighty": {
+  "kpi": {
+   "skus": 231,
+   "units": 16774,
+   "stock_value": 465835.83,
+   "retail_value": 687730.41,
+   "avg_margin": 32.07748917748918,
+   "sold30": 20373
+  },
+  "ok": 0,
+  "reorder": 0,
+  "oos": 0,
+  "storage": [
+   {
+    "storage_type": "Ambient",
+    "skus": 225,
+    "sv": 455743.09
+   },
+   {
+    "storage_type": "Chilled",
+    "skus": 6,
+    "sv": 10092.74
+   }
+  ],
+  "vat": [
+   {
+    "vat_class": "Yes",
+    "skus": 231
+   }
+  ]
+ },
+ "subcategories": [
+  {
+   "name": "Soft Drinks",
+   "sev_skus": 60,
+   "mighty_skus": 47,
+   "sev_units": 3253,
+   "mighty_units": 3136,
+   "sev_sv": 82794.97,
+   "mighty_sv": 82958.24,
+   "sev_gm": 35.44,
+   "mighty_gm": 35.26,
+   "sev_ap": 39.68,
+   "mighty_ap": 41.27,
+   "sev_s30": 2839,
+   "mighty_s30": 4343
+  },
+  {
+   "name": "Juices",
+   "sev_skus": 40,
+   "mighty_skus": 32,
+   "sev_units": 2155,
+   "mighty_units": 2243,
+   "sev_sv": 50633.3,
+   "mighty_sv": 63220.95,
+   "sev_gm": 32.87,
+   "mighty_gm": 31.45,
+   "sev_ap": 37.45,
+   "mighty_ap": 37.6,
+   "sev_s30": 2022,
+   "mighty_s30": 2939
+  },
+  {
+   "name": "Bottled Water",
+   "sev_skus": 35,
+   "mighty_skus": 27,
+   "sev_units": 1862,
+   "mighty_units": 2098,
+   "sev_sv": 56375.37,
+   "mighty_sv": 58781.94,
+   "sev_gm": 33.57,
+   "mighty_gm": 31.89,
+   "sev_ap": 44.3,
+   "mighty_ap": 41.59,
+   "sev_s30": 1274,
+   "mighty_s30": 2335
+  },
+  {
+   "name": "Milk & Dairy Drinks",
+   "sev_skus": 30,
+   "mighty_skus": 24,
+   "sev_units": 1859,
+   "mighty_units": 1984,
+   "sev_sv": 47423.39,
+   "mighty_sv": 50083.25,
+   "sev_gm": 36.09,
+   "mighty_gm": 32.8,
+   "sev_ap": 39.07,
+   "mighty_ap": 39.28,
+   "sev_s30": 1991,
+   "mighty_s30": 2114
+  },
+  {
+   "name": "Beer",
+   "sev_skus": 30,
+   "mighty_skus": 18,
+   "sev_units": 1486,
+   "mighty_units": 1297,
+   "sev_sv": 41416.89,
+   "mighty_sv": 40208.67,
+   "sev_gm": 31.93,
+   "mighty_gm": 29.13,
+   "sev_ap": 42.24,
+   "mighty_ap": 44.32,
+   "sev_s30": 1448,
+   "mighty_s30": 1341
+  },
+  {
+   "name": "Coffee (RTD)",
+   "sev_skus": 25,
+   "mighty_skus": 25,
+   "sev_units": 1300,
+   "mighty_units": 1654,
+   "sev_sv": 30513.43,
+   "mighty_sv": 40351.19,
+   "sev_gm": 30.46,
+   "mighty_gm": 34.05,
+   "sev_ap": 34.31,
+   "mighty_ap": 30.24,
+   "sev_s30": 1169,
+   "mighty_s30": 2151
+  },
+  {
+   "name": "Tea (RTD)",
+   "sev_skus": 20,
+   "mighty_skus": 18,
+   "sev_units": 1139,
+   "mighty_units": 1406,
+   "sev_sv": 26397.66,
+   "mighty_sv": 34123.8,
+   "sev_gm": 33.93,
+   "mighty_gm": 30.8,
+   "sev_ap": 36.03,
+   "mighty_ap": 38.98,
+   "sev_s30": 1094,
+   "mighty_s30": 1512
+  },
+  {
+   "name": "Spirits & Wine",
+   "sev_skus": 20,
+   "mighty_skus": 12,
+   "sev_units": 923,
+   "mighty_units": 907,
+   "sev_sv": 34230.73,
+   "mighty_sv": 38733.9,
+   "sev_gm": 33.17,
+   "mighty_gm": 33.93,
+   "sev_ap": 52.25,
+   "mighty_ap": 65.38,
+   "sev_s30": 997,
+   "mighty_s30": 1465
+  },
+  {
+   "name": "Energy Drinks",
+   "sev_skus": 20,
+   "mighty_skus": 18,
+   "sev_units": 1243,
+   "mighty_units": 1328,
+   "sev_sv": 32670.76,
+   "mighty_sv": 40773.63,
+   "sev_gm": 33.5,
+   "mighty_gm": 31.79,
+   "sev_ap": 38.01,
+   "mighty_ap": 38.37,
+   "sev_s30": 1308,
+   "mighty_s30": 1239
+  },
+  {
+   "name": "Powdered Drinks",
+   "sev_skus": 15,
+   "mighty_skus": 10,
+   "sev_units": 848,
+   "mighty_units": 721,
+   "sev_sv": 22086.57,
+   "mighty_sv": 16600.26,
+   "sev_gm": 32.16,
+   "mighty_gm": 33.29,
+   "sev_ap": 39.13,
+   "mighty_ap": 38.02,
+   "sev_s30": 766,
+   "mighty_s30": 934
+  }
+ ],
+ "brands": [
+  {
+   "brand": "San",
+   "sev_skus": 13,
+   "mighty_skus": 9,
+   "sev_gm": 29.98,
+   "mighty_gm": 31.66
+  },
+  {
+   "brand": "Mountain",
+   "sev_skus": 12,
+   "mighty_skus": 9,
+   "sev_gm": 31.68,
+   "mighty_gm": 33.26
+  },
+  {
+   "brand": "Pepsi",
+   "sev_skus": 10,
+   "mighty_skus": 9,
+   "sev_gm": 38.44,
+   "mighty_gm": 32.89
+  },
+  {
+   "brand": "Coca-Cola",
+   "sev_skus": 10,
+   "mighty_skus": 9,
+   "sev_gm": 36.59,
+   "mighty_gm": 38.8
+  },
+  {
+   "brand": "C2",
+   "sev_skus": 11,
+   "mighty_skus": 8,
+   "sev_gm": 34.37,
+   "mighty_gm": 26.38
+  },
+  {
+   "brand": "Sprite",
+   "sev_skus": 9,
+   "mighty_skus": 8,
+   "sev_gm": 32.35,
+   "mighty_gm": 34.59
+  },
+  {
+   "brand": "Nature's",
+   "sev_skus": 9,
+   "mighty_skus": 7,
+   "sev_gm": 34.62,
+   "mighty_gm": 34.33
+  },
+  {
+   "brand": "Sarsi",
+   "sev_skus": 10,
+   "mighty_skus": 6,
+   "sev_gm": 38.25,
+   "mighty_gm": 38.18
+  },
+  {
+   "brand": "Tang",
+   "sev_skus": 9,
+   "mighty_skus": 7,
+   "sev_gm": 33.59,
+   "mighty_gm": 30.59
+  },
+  {
+   "brand": "Red",
+   "sev_skus": 9,
+   "mighty_skus": 6,
+   "sev_gm": 33.29,
+   "mighty_gm": 31.93
+  },
+  {
+   "brand": "Royal",
+   "sev_skus": 9,
+   "mighty_skus": 6,
+   "sev_gm": 35.82,
+   "mighty_gm": 34.52
+  },
+  {
+   "brand": "Summit",
+   "sev_skus": 8,
+   "mighty_skus": 7,
+   "sev_gm": 34.11,
+   "mighty_gm": 27.84
+  },
+  {
+   "brand": "Minute",
+   "sev_skus": 8,
+   "mighty_skus": 5,
+   "sev_gm": 36.41,
+   "mighty_gm": 34.68
+  },
+  {
+   "brand": "Nescafe",
+   "sev_skus": 6,
+   "mighty_skus": 7,
+   "sev_gm": 31.91,
+   "mighty_gm": 25.9
+  },
+  {
+   "brand": "Zesto",
+   "sev_skus": 7,
+   "mighty_skus": 6,
+   "sev_gm": 32.42,
+   "mighty_gm": 34.28
+  },
+  {
+   "brand": "Dutch",
+   "sev_skus": 7,
+   "mighty_skus": 6,
+   "sev_gm": 31.63,
+   "mighty_gm": 26.63
+  },
+  {
+   "brand": "Heineken",
+   "sev_skus": 7,
+   "mighty_skus": 5,
+   "sev_gm": 29.01,
+   "mighty_gm": 26.5
+  },
+  {
+   "brand": "Evian",
+   "sev_skus": 7,
+   "mighty_skus": 5,
+   "sev_gm": 33.55,
+   "mighty_gm": 29.84
+  },
+  {
+   "brand": "Kopiko",
+   "sev_skus": 6,
+   "mighty_skus": 5,
+   "sev_gm": 33.35,
+   "mighty_gm": 33.24
+  },
+  {
+   "brand": "Absolute",
+   "sev_skus": 6,
+   "mighty_skus": 5,
+   "sev_gm": 33.15,
+   "mighty_gm": 29.54
+  },
+  {
+   "brand": "Magnolia",
+   "sev_skus": 7,
+   "mighty_skus": 3,
+   "sev_gm": 38.64,
+   "mighty_gm": 30.93
+  },
+  {
+   "brand": "Lipton",
+   "sev_skus": 5,
+   "mighty_skus": 5,
+   "sev_gm": 38.77,
+   "mighty_gm": 42.38
+  },
+  {
+   "brand": "Cobra",
+   "sev_skus": 5,
+   "mighty_skus": 5,
+   "sev_gm": 33.33,
+   "mighty_gm": 31.1
+  },
+  {
+   "brand": "Del",
+   "sev_skus": 5,
+   "mighty_skus": 5,
+   "sev_gm": 31.91,
+   "mighty_gm": 36.52
+  },
+  {
+   "brand": "Milo",
+   "sev_skus": 6,
+   "mighty_skus": 4,
+   "sev_gm": 30.46,
+   "mighty_gm": 33.17
+  },
+  {
+   "brand": "Alaska",
+   "sev_skus": 5,
+   "mighty_skus": 5,
+   "sev_gm": 37.75,
+   "mighty_gm": 37.78
+  },
+  {
+   "brand": "Sunkist",
+   "sev_skus": 5,
+   "mighty_skus": 4,
+   "sev_gm": 26.82,
+   "mighty_gm": 19.1
+  },
+  {
+   "brand": "Selecta",
+   "sev_skus": 5,
+   "mighty_skus": 4,
+   "sev_gm": 37.15,
+   "mighty_gm": 37.02
+  },
+  {
+   "brand": "Sting",
+   "sev_skus": 5,
+   "mighty_skus": 4,
+   "sev_gm": 34.35,
+   "mighty_gm": 25.62
+  },
+  {
+   "brand": "Starbucks",
+   "sev_skus": 4,
+   "mighty_skus": 5,
+   "sev_gm": 30.82,
+   "mighty_gm": 25.58
+  },
+  {
+   "brand": "Oishi",
+   "sev_skus": 5,
+   "mighty_skus": 4,
+   "sev_gm": 31.61,
+   "mighty_gm": 23.48
+  },
+  {
+   "brand": "Tiger",
+   "sev_skus": 6,
+   "mighty_skus": 3,
+   "sev_gm": 33.16,
+   "mighty_gm": 22.8
+  },
+  {
+   "brand": "Jose",
+   "sev_skus": 5,
+   "mighty_skus": 3,
+   "sev_gm": 32.75,
+   "mighty_gm": 40.6
+  },
+  {
+   "brand": "UCC",
+   "sev_skus": 4,
+   "mighty_skus": 4,
+   "sev_gm": 29.47,
+   "mighty_gm": 29.65
+  },
+  {
+   "brand": "Bear",
+   "sev_skus": 6,
+   "mighty_skus": 2,
+   "sev_gm": 36.07,
+   "mighty_gm": 33.2
+  },
+  {
+   "brand": "Wilkins",
+   "sev_skus": 5,
+   "mighty_skus": 3,
+   "sev_gm": 31.32,
+   "mighty_gm": 39.8
+  },
+  {
+   "brand": "TeaTalk",
+   "sev_skus": 5,
+   "mighty_skus": 3,
+   "sev_gm": 29.84,
+   "mighty_gm": 33.8
+  },
+  {
+   "brand": "Monster",
+   "sev_skus": 4,
+   "mighty_skus": 3,
+   "sev_gm": 35.39,
+   "mighty_gm": 36.57
+  },
+  {
+   "brand": "Emperador",
+   "sev_skus": 4,
+   "mighty_skus": 3,
+   "sev_gm": 27.91,
+   "mighty_gm": 32.83
+  },
+  {
+   "brand": "Tanduay",
+   "sev_skus": 4,
+   "mighty_skus": 2,
+   "sev_gm": 36.16,
+   "mighty_gm": 34.4
+  },
+  {
+   "brand": "Carlo",
+   "sev_skus": 4,
+   "mighty_skus": 2,
+   "sev_gm": 34.91,
+   "mighty_gm": 27.0
+  },
+  {
+   "brand": "Nido",
+   "sev_skus": 3,
+   "mighty_skus": 3,
+   "sev_gm": 30.02,
+   "mighty_gm": 31.87
+  },
+  {
+   "brand": "Corona",
+   "sev_skus": 4,
+   "mighty_skus": 2,
+   "sev_gm": 32.35,
+   "mighty_gm": 20.35
+  },
+  {
+   "brand": "Coffemate",
+   "sev_skus": 3,
+   "mighty_skus": 3,
+   "sev_gm": 37.67,
+   "mighty_gm": 40.5
+  },
+  {
+   "brand": "Ginebra",
+   "sev_skus": 3,
+   "mighty_skus": 2,
+   "sev_gm": 34.56,
+   "mighty_gm": 32.05
+  },
+  {
+   "brand": "Ovaltine",
+   "sev_skus": 3,
+   "mighty_skus": 1,
+   "sev_gm": 32.2,
+   "mighty_gm": 24.6
+  },
+  {
+   "brand": "Kratingdaeng",
+   "sev_skus": 2,
+   "mighty_skus": 1,
+   "sev_gm": 27.99,
+   "mighty_gm": 32.5
+  },
+  {
+   "brand": "Bear Brand",
+   "sev_skus": 0,
+   "mighty_skus": 1,
+   "sev_gm": null,
+   "mighty_gm": 23.4
+  },
+  {
+   "brand": "Gatorade",
+   "sev_skus": 0,
+   "mighty_skus": 1,
+   "sev_gm": null,
+   "mighty_gm": 29.5
+  },
+  {
+   "brand": "Red Bull",
+   "sev_skus": 0,
+   "mighty_skus": 1,
+   "sev_gm": null,
+   "mighty_gm": 41.5
+  },
+  {
+   "brand": "Del Monte",
+   "sev_skus": 0,
+   "mighty_skus": 1,
+   "sev_gm": null,
+   "mighty_gm": 38.2
+  },
+  {
+   "brand": "Minute Maid",
+   "sev_skus": 0,
+   "mighty_skus": 1,
+   "sev_gm": null,
+   "mighty_gm": 32.9
+  },
+  {
+   "brand": "Dutch Mill",
+   "sev_skus": 0,
+   "mighty_skus": 1,
+   "sev_gm": null,
+   "mighty_gm": 41.4
+  },
+  {
+   "brand": "Local Brand",
+   "sev_skus": 0,
+   "mighty_skus": 1,
+   "sev_gm": null,
+   "mighty_gm": 40.9
+  },
+  {
+   "brand": "Viva",
+   "sev_skus": 0,
+   "mighty_skus": 1,
+   "sev_gm": null,
+   "mighty_gm": 32.9
+  }
+ ],
+ "price_bands": {
+  "bands": [
+   "Under ₱30",
+   "₱30–49",
+   "₱50–79",
+   "₱80–119",
+   "₱120+"
+  ],
+  "seven": [
+   114,
+   108,
+   60,
+   10,
+   3
+  ],
+  "mighty": [
+   84,
+   95,
+   41,
+   9,
+   2
+  ]
+ },
+ "top_sev": [
+  {
+   "product_name": "Wilkins Chocolate Chip 500ml",
+   "brand": "Wilkins",
+   "sub_category": "Bottled Water",
+   "unit_price": 54.92,
+   "units_sold_30d": 151,
+   "total_qty": 85
+  },
+  {
+   "product_name": "San Mig Coffee Sweet Can 240ml",
+   "brand": "San",
+   "sub_category": "Coffee (RTD)",
+   "unit_price": 67.69,
+   "units_sold_30d": 151,
+   "total_qty": 90
+  },
+  {
+   "product_name": "Alaska 100ml Pack",
+   "brand": "Alaska",
+   "sub_category": "Milk & Dairy Drinks",
+   "unit_price": 42.02,
+   "units_sold_30d": 149,
+   "total_qty": 95
+  },
+  {
+   "product_name": "Pepsi Bottle 1.5L",
+   "brand": "Pepsi",
+   "sub_category": "Soft Drinks",
+   "unit_price": 37.82,
+   "units_sold_30d": 146,
+   "total_qty": 78
+  },
+  {
+   "product_name": "Kopiko Salted Bottle 250ml",
+   "brand": "Kopiko",
+   "sub_category": "Coffee (RTD)",
+   "unit_price": 22.48,
+   "units_sold_30d": 146,
+   "total_qty": 83
+  },
+  {
+   "product_name": "Dutch Mill Chocolate Chip 200ml",
+   "brand": "Dutch",
+   "sub_category": "Milk & Dairy Drinks",
+   "unit_price": 38.21,
+   "units_sold_30d": 138,
+   "total_qty": 77
+  },
+  {
+   "product_name": "Nido Sour Cream 25g Sachet",
+   "brand": "Nido",
+   "sub_category": "Powdered Drinks",
+   "unit_price": 18.0,
+   "units_sold_30d": 136,
+   "total_qty": 76
+  },
+  {
+   "product_name": "San Mig Light Can 330ml",
+   "brand": "San",
+   "sub_category": "Beer",
+   "unit_price": 66.2,
+   "units_sold_30d": 134,
+   "total_qty": 73
+  },
+  {
+   "product_name": "Zesto Mild 300ml",
+   "brand": "Zesto",
+   "sub_category": "Juices",
+   "unit_price": 59.38,
+   "units_sold_30d": 132,
+   "total_qty": 79
+  },
+  {
+   "product_name": "Oishi Green Tea Cheese 500ml",
+   "brand": "Oishi",
+   "sub_category": "Tea (RTD)",
+   "unit_price": 28.87,
+   "units_sold_30d": 132,
+   "total_qty": 71
+  },
+  {
+   "product_name": "San Mig Coffee Can 240ml",
+   "brand": "San",
+   "sub_category": "Coffee (RTD)",
+   "unit_price": 21.96,
+   "units_sold_30d": 127,
+   "total_qty": 74
+  },
+  {
+   "product_name": "Dutch Mill Choco 100ml Pack",
+   "brand": "Dutch",
+   "sub_category": "Milk & Dairy Drinks",
+   "unit_price": 33.49,
+   "units_sold_30d": 126,
+   "total_qty": 67
+  }
+ ],
+ "top_mighty": [
+  {
+   "product_name": "Starbucks Bottle 250ml",
+   "brand": "Starbucks",
+   "sub_category": "Coffee (RTD)",
+   "unit_price": 33.39,
+   "units_sold_30d": 180,
+   "total_qty": 118
+  },
+  {
+   "product_name": "Minute Maid Chocolate Chip 250ml",
+   "brand": "Minute",
+   "sub_category": "Juices",
+   "unit_price": 15.73,
+   "units_sold_30d": 179,
+   "total_qty": 50
+  },
+  {
+   "product_name": "Coca-Cola Can 330ml",
+   "brand": "Coca-Cola",
+   "sub_category": "Soft Drinks",
+   "unit_price": 43.41,
+   "units_sold_30d": 176,
+   "total_qty": 70
+  },
+  {
+   "product_name": "Nature's Spring 1L",
+   "brand": "Nature's",
+   "sub_category": "Bottled Water",
+   "unit_price": 17.49,
+   "units_sold_30d": 175,
+   "total_qty": 80
+  },
+  {
+   "product_name": "Wilkins Sour Cream 500ml",
+   "brand": "Wilkins",
+   "sub_category": "Bottled Water",
+   "unit_price": 29.98,
+   "units_sold_30d": 174,
+   "total_qty": 80
+  },
+  {
+   "product_name": "Zesto Zesty 250ml",
+   "brand": "Zesto",
+   "sub_category": "Juices",
+   "unit_price": 18.46,
+   "units_sold_30d": 174,
+   "total_qty": 84
+  },
+  {
+   "product_name": "Bear Brand 250ml",
+   "brand": "Bear",
+   "sub_category": "Milk & Dairy Drinks",
+   "unit_price": 42.75,
+   "units_sold_30d": 172,
+   "total_qty": 71
+  },
+  {
+   "product_name": "Royal Can 240ml",
+   "brand": "Royal",
+   "sub_category": "Soft Drinks",
+   "unit_price": 25.54,
+   "units_sold_30d": 168,
+   "total_qty": 42
+  },
+  {
+   "product_name": "Tiger Mild Can 330ml",
+   "brand": "Tiger",
+   "sub_category": "Beer",
+   "unit_price": 50.56,
+   "units_sold_30d": 167,
+   "total_qty": 40
+  },
+  {
+   "product_name": "Buko Pandan Juice Cup 200ml",
+   "brand": "Local Brand",
+   "sub_category": "Juices",
+   "unit_price": 32.67,
+   "units_sold_30d": 167,
+   "total_qty": 88
+  },
+  {
+   "product_name": "Sunkist 200ml",
+   "brand": "Sunkist",
+   "sub_category": "Juices",
+   "unit_price": 21.13,
+   "units_sold_30d": 165,
+   "total_qty": 21
+  },
+  {
+   "product_name": "Red Horse Original Bottle 320ml",
+   "brand": "Red",
+   "sub_category": "Beer",
+   "unit_price": 28.33,
+   "units_sold_30d": 165,
+   "total_qty": 110
+  }
+ ],
+ "margin_sev": [
+  {
+   "product_name": "Minute Maid Original 300ml",
+   "brand": "Minute",
+   "sub_category": "Juices",
+   "unit_price": 26.83,
+   "gross_margin_pct": 44.99
+  },
+  {
+   "product_name": "Sting Can 330ml",
+   "brand": "Sting",
+   "sub_category": "Energy Drinks",
+   "unit_price": 30.39,
+   "gross_margin_pct": 44.98
+  },
+  {
+   "product_name": "Pepsi Can 240ml",
+   "brand": "Pepsi",
+   "sub_category": "Soft Drinks",
+   "unit_price": 16.57,
+   "gross_margin_pct": 44.96
+  },
+  {
+   "product_name": "Pepsi Can 330ml",
+   "brand": "Pepsi",
+   "sub_category": "Soft Drinks",
+   "unit_price": 37.61,
+   "gross_margin_pct": 44.96
+  },
+  {
+   "product_name": "Pepsi Bottle 1.5L",
+   "brand": "Pepsi",
+   "sub_category": "Soft Drinks",
+   "unit_price": 37.82,
+   "gross_margin_pct": 44.95
+  },
+  {
+   "product_name": "Mountain Dew Can 240ml",
+   "brand": "Mountain",
+   "sub_category": "Soft Drinks",
+   "unit_price": 23.27,
+   "gross_margin_pct": 44.91
+  },
+  {
+   "product_name": "Monster Can 330ml",
+   "brand": "Monster",
+   "sub_category": "Energy Drinks",
+   "unit_price": 11.38,
+   "gross_margin_pct": 44.82
+  },
+  {
+   "product_name": "Minute Maid Chocolate Chip 250ml",
+   "brand": "Minute",
+   "sub_category": "Juices",
+   "unit_price": 17.45,
+   "gross_margin_pct": 44.81
+  }
+ ],
+ "margin_mighty": [
+  {
+   "product_name": "Wilkins Sour Cream 500ml",
+   "brand": "Wilkins",
+   "sub_category": "Bottled Water",
+   "unit_price": 29.98,
+   "gross_margin_pct": 54.8
+  },
+  {
+   "product_name": "Selecta 1L",
+   "brand": "Selecta",
+   "sub_category": "Milk & Dairy Drinks",
+   "unit_price": 59.27,
+   "gross_margin_pct": 52.4
+  },
+  {
+   "product_name": "TeaTalk Ube 250ml",
+   "brand": "TeaTalk",
+   "sub_category": "Tea (RTD)",
+   "unit_price": 23.6,
+   "gross_margin_pct": 50.8
+  },
+  {
+   "product_name": "Sprite Can 330ml",
+   "brand": "Sprite",
+   "sub_category": "Soft Drinks",
+   "unit_price": 30.81,
+   "gross_margin_pct": 50.4
+  },
+  {
+   "product_name": "Alaska 200ml",
+   "brand": "Alaska",
+   "sub_category": "Milk & Dairy Drinks",
+   "unit_price": 41.94,
+   "gross_margin_pct": 49.6
+  },
+  {
+   "product_name": "Del Monte Strawberry 300ml",
+   "brand": "Del",
+   "sub_category": "Juices",
+   "unit_price": 111.59,
+   "gross_margin_pct": 49.4
+  },
+  {
+   "product_name": "Coca-Cola Matcha Can 330ml",
+   "brand": "Coca-Cola",
+   "sub_category": "Soft Drinks",
+   "unit_price": 27.47,
+   "gross_margin_pct": 49.0
+  },
+  {
+   "product_name": "Mountain Dew Can 240ml",
+   "brand": "Mountain",
+   "sub_category": "Soft Drinks",
+   "unit_price": 22.48,
+   "gross_margin_pct": 48.6
+  }
+ ],
+ "shared": 211
+}
