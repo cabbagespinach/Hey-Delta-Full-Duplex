@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beverages Comparison: 7-Eleven vs Mighty Mart</title>
+<style>
+  :root{
+    --se7-green:#006747;
+    --se7-dark:#004d34;
+    --se7-light:#e8f5f0;
+    --se7-accent:#ffd700;
+    --mm-orange:#f28c28;
+    --mm-light:#fef3e4;
+    --ink:#1c2b26;
+    --muted:#5f7168;
+    --line:#d8e4df;
+    --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:#f4faf7;color:var(--ink);line-height:1.5;
+  }
+  .topbar{background:var(--se7-green);color:#fff;padding:8px 0;font-size:.85rem;}
+  .topbar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+  header.hero{
+    background:linear-gradient(135deg,var(--se7-dark) 0%,var(--se7-green) 60%,#0a8158 100%);
+    color:#fff;padding:42px 0 56px;text-align:center;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);
+    width:640px;height:120px;background:var(--se7-accent);border-radius:50% 50% 0 0;opacity:.12;
+  }
+  .logo7{
+    display:inline-block;background:#fff;color:var(--se7-green);
+    font-weight:900;font-size:2.1rem;letter-spacing:-1px;
+    padding:8px 18px 10px;border-radius:10px;margin-bottom:18px;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+  }
+  .logo7 small{display:block;font-size:.6rem;letter-spacing:3px;color:var(--se7-dark);text-align:center;font-weight:700;}
+  header.hero h1{font-size:2rem;font-weight:800;margin-bottom:10px;}
+  header.hero p.sub{opacity:.9;max-width:640px;margin:0 auto;font-size:1rem;}
+  .vs{color:var(--se7-accent);font-weight:900;}
+  section{padding:36px 0;}
+  section h2{
+    font-size:1.35rem;color:var(--se7-dark);margin-bottom:4px;
+    display:flex;align-items:center;gap:10px;
+  }
+  section h2 .bar{width:6px;height:24px;background:var(--se7-accent);border-radius:3px;display:inline-block;}
+  section .note{color:var(--muted);font-size:.85rem;margin-bottom:18px;}
+  /* stat cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:8px;}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden;}
+  .card .who{font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+  .card.se7 .who{color:var(--se7-green);}
+  .card.mm  .who{color:var(--mm-orange);}
+  .card.both .who{color:var(--muted);}
+  .card .big{font-size:1.9rem;font-weight:800;color:var(--ink);}
+  .card .lbl{font-size:.8rem;color:var(--muted);}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;}
+  .card.se7::before{background:var(--se7-green);}
+  .card.mm::before{background:var(--mm-orange);}
+  .card.both::before{background:var(--se7-accent);}
+  /* store banner */
+  .store-banner{
+    background:var(--white);border:1px solid var(--line);border-left:6px solid var(--se7-accent);
+    border-radius:12px;padding:20px 22px;margin-top:18px;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  }
+  .store-banner .num{
+    font-size:2.6rem;font-weight:900;color:var(--se7-green);line-height:1;
+  }
+  .store-banner .num span{display:block;font-size:.8rem;font-weight:600;color:var(--muted);}
+  .store-banner .txt{flex:1;min-width:240px;font-size:.92rem;}
+  .store-banner .txt b{color:var(--se7-dark);}
+  /* comparison table */
+  table{width:100%;border-collapse:collapse;background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  th,td{padding:11px 14px;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line);}
+  thead th{background:var(--se7-light);color:var(--se7-dark);font-size:.8rem;letter-spacing:.5px;text-transform:uppercase;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  .tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.72rem;font-weight:700;}
+  .tag.se7{background:var(--se7-light);color:var(--se7-green);}
+  .tag.mm{background:var(--mm-light);color:var(--mm-orange);}
+  .win-se7{color:var(--se7-green);font-weight:700;}
+  .win-mm{color:var(--mm-orange);font-weight:700;}
+  /* charts */
+  .chart-box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px;}
+  .chart-box h3{font-size:1rem;color:var(--se7-dark);margin-bottom:14px;}
+  .row-chart{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin-bottom:10px;font-size:.85rem;}
+  .row-chart .cat{text-align:right;color:var(--ink);font-weight:600;}
+  .row-chart .track{background:#eef4f1;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;gap:3px;}
+  .row-chart .fill{height:13px;border-radius:4px;}
+  .row-chart .fill.se7{background:var(--se7-green);}
+  .row-chart .fill.mm{background:var(--mm-orange);}
+  .row-chart .val{font-variant-numeric:tabular-nums;color:var(--muted);}
+  .legend{display:flex;gap:18px;margin-bottom:14px;font-size:.8rem;color:var(--muted);}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+  .legend .l7 i{background:var(--se7-green);}
+  .legend .lm i{background:var(--mm-orange);}
+  /* top products */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .toplist{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .toplist .head{padding:12px 16px;font-weight:700;color:#fff;font-size:.9rem;}
+  .toplist.a .head{background:var(--se7-green);}
+  .toplist.b .head{background:var(--mm-orange);}
+  .toplist ol{list-style:none;}
+  .toplist li{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:.86rem;}
+  .toplist li:last-child{border-bottom:none;}
+  .toplist li .n{flex:1;}
+  .toplist li .n small{display:block;color:var(--muted);font-size:.75rem;}
+  .toplist li .v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;}
+  .toplist li .v small{display:block;font-weight:400;color:var(--muted);}
+  /* exclusives */
+  .excl{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .excl .box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;}
+  .excl .box h3{font-size:.95rem;margin-bottom:10px;}
+  .excl .box.a h3{color:var(--se7-green);}
+  .excl .box.b h3{color:var(--mm-orange);}
+  .excl .box p{font-size:.85rem;color:var(--muted);}
+  footer{background:var(--se7-dark);color:#cfe6dc;font-size:.78rem;padding:22px 0;margin-top:20px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  @media (max-width:760px){
+    .two-col,.excl{grid-template-columns:1fr;}
+    .row-chart{grid-template-columns:110px 1fr 56px;}
+    header.hero h1{font-size:1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>🛒 Inventory Analytics · Store Snapshot — Beverages</span>
+    <span>Data date: December 5, 2026</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo7">7-ELEVEN<small>CONVENIENCE · P.I.</small></div>
+    <h1>Beverages: 7-Eleven <span class="vs">vs</span> Mighty Mart</h1>
+    <p class="sub">A side-by-side comparison of the beverages category in both store inventories — assortment size, stock levels, margins, pricing, and exclusive products.</p>
+  </div>
+</header>
+
+<!-- 1. Store count banner -->
+<section id="stores">
+  <div class="wrap">
+    <h2><span class="bar"></span>7-Eleven in the Philippines</h2>
+    <p class="note">Current national store count, from recent public reporting (web).</p>
+    <div class="store-banner">
+      <div class="num">≈ 4,950<span>stores nationwide</span></div>
+      <div class="txt">
+        <b>7-Eleven is about to open its 5,000th Philippine store</b> — its 5,000th outlet was scheduled to open in Lapu-Lapu City on December 3, 2026.
+        The chain held <b>4,650 stores at the end of the first half of 2026</b> (adding 182 stores in H1, more than half in Visayas and Mindanao), with roughly 300 more under construction and 500+ new stores planned for 2027.
+        Philippine Seven Corp (operator) targets 5,000 outlets for the year.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Headline stats -->
+<section id="stats" style="padding-top:0;">
+  <div class="wrap">
+    <h2><span class="bar"></span>Category at a Glance</h2>
+    <p class="note">Beverages line: 295 SKUs at 7-Eleven vs 231 SKUs at Mighty Mart (same stores' inventory files).</p>
+    <div class="cards">
+      <div class="card se7"><div class="who">7-Eleven</div><div class="big">295</div><div class="lbl">beverage SKUs</div></div>
+      <div class="card mm"><div class="who">Mighty Mart</div><div class="big">231</div><div class="lbl">beverage SKUs</div></div>
+      <div class="card se7"><div class="who">7-Eleven</div><div class="big">₱424,543</div><div class="lbl">stock value (16,068 units)</div></div>
+      <div class="card mm"><div class="who">Mighty Mart</div><div class="big">₱465,836</div><div class="lbl">stock value (16,774 units)</div></div>
+      <div class="card se7"><div class="who">7-Eleven</div><div class="big">33.6%</div><div class="lbl">avg gross margin</div></div>
+      <div class="card mm"><div class="who">Mighty Mart</div><div class="big">32.1%</div><div class="lbl">avg gross margin</div></div>
+      <div class="card se7"><div class="who">7-Eleven</div><div class="big">₱40.13</div><div class="lbl">avg unit price</div></div>
+      <div class="card mm"><div class="who">Mighty Mart</div><div class="big">₱40.46</div><div class="lbl">avg unit price</div></div>
+      <div class="card se7"><div class="who">7-Eleven</div><div class="big">89.1 days</div><div class="lbl">avg days of cover</div></div>
+      <div class="card mm"><div class="who">Mighty Mart</div><div class="big">77.3 days</div><div class="lbl">avg days of cover</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Head-to-head table -->
+<section id="h2h" style="padding-top:0;">
+  <div class="wrap">
+    <h2><span class="bar"></span>Head-to-Head</h2>
+    <p class="note">Green / orange bold marks the stronger store in that row.</p>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th class="num"><span class="tag se7">7-Eleven</span></th><th class="num"><span class="tag mm">Mighty Mart</span></th><th>Read</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Beverage SKUs</td><td class="num win-se7">295</td><td class="num">231</td><td>7-Eleven carries 64 more beverage items</td></tr>
+        <tr><td>Total units on hand</td><td class="num">16,068</td><td class="num win-mm">16,774</td><td>Mighty Mart holds ~700 more units</td></tr>
+        <tr><td>Stock value (retail)</td><td class="num">₱424,543</td><td class="num win-mm">₱465,836</td><td>Mighty Mart invests ~₱41k more in beverages</td></tr>
+        <tr><td>Unique brands</td><td class="num">47</td><td class="num win-mm">55</td><td>Mighty Mart files list more brand labels (incl. local)</td></tr>
+        <tr><td>Avg gross margin</td><td class="num win-se7">33.6%</td><td class="num">32.1%</td><td>7-Eleven earns ~1.5 pts more per unit</td></tr>
+        <tr><td>Avg unit price</td><td class="num">₱40.13</td><td class="num">₱40.46</td><td>Nearly identical price points</td></tr>
+        <tr><td>Common products (both stores)</td><td class="num" colspan="2">211 of 295 (71%)</td><td>211 of MM's 231 SKUs are shared; 211 flagged shared in MM file</td></tr>
+        <tr><td>Exclusives</td><td class="num win-se7">84</td><td class="num">20</td><td>84 SKUs only at 7-Eleven vs 20 only at Mighty Mart</td></tr>
+        <tr><td>Price edge on common items</td><td class="num">99 cheaper</td><td class="num win-mm">112 cheaper</td><td>MM undercuts on 112 of 211 shared items (avg gap ₱0.40)</td></tr>
+        <tr><td>Units sold (30 days)</td><td class="num">14,908</td><td class="num win-mm">20,373</td><td>Mighty Mart moved ~37% more volume in 30 days</td></tr>
+        <tr><td>Stock alerts</td><td class="num">1 below reorder point</td><td class="num">0 below reorder point</td><td>7-Eleven: Ginebra San Miguel Choco 750ml (6 of 8)</td></tr>
+        <tr><td>Storage</td><td class="num">All ambient</td><td class="num">225 ambient + 6 chilled</td><td>Mighty Mart keeps a small chilled lineup (485 units)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. Sub-category chart -->
+<section id="subcat" style="padding-top:0;">
+  <div class="wrap">
+    <h2><span class="bar"></span>Units on Hand by Sub-Category</h2>
+    <p class="note">Note: Mighty Mart files split "Milk Drinks / Coffee / Water / Tea / Sports Drinks" as separate sub-categories; 7-Eleven rolls them into the standard ten.</p>
+    <div class="chart-box">
+      <div class="legend"><span class="l7"><i></i>7-Eleven</span><span class="lm"><i></i>Mighty Mart</span></div>
+      <div class="row-chart"><div class="cat">Soft Drinks</div><div class="track"><div class="fill se7" style="width:100%"></div><div class="fill mm" style="width:96.4%"></div></div><div class="val">3,253 / 3,136</div></div>
+      <div class="row-chart"><div class="cat">Juices</div><div class="track"><div class="fill se7" style="width:66.1%"></div><div class="fill mm" style="width:68.9%"></div></div><div class="val">2,155 / 2,243</div></div>
+      <div class="row-chart"><div class="cat">Bottled Water</div><div class="track"><div class="fill se7" style="width:57.2%"></div><div class="fill mm" style="width:59.4%"></div></div><div class="val">1,862 / 1,932</div></div>
+      <div class="row-chart"><div class="cat">Milk &amp; Dairy Drinks</div><div class="track"><div class="fill se7" style="width:57.1%"></div><div class="fill mm" style="width:50.7%"></div></div><div class="val">1,859 / 1,650</div></div>
+      <div class="row-chart"><div class="cat">Beer</div><div class="track"><div class="fill se7" style="width:45.7%"></div><div class="fill mm" style="width:39.9%"></div></div><div class="val">1,486 / 1,297</div></div>
+      <div class="row-chart"><div class="cat">Coffee (RTD)</div><div class="track"><div class="fill se7" style="width:40%"></div><div class="fill mm" style="width:44.2%"></div></div><div class="val">1,300 / 1,438</div></div>
+      <div class="row-chart"><div class="cat">Energy Drinks</div><div class="track"><div class="fill se7" style="width:38.2%"></div><div class="fill mm" style="width:39.7%"></div></div><div class="val">1,243 / 1,291</div></div>
+      <div class="row-chart"><div class="cat">Tea (RTD)</div><div class="track"><div class="fill se7" style="width:35%"></div><div class="fill mm" style="width:39.2%"></div></div><div class="val">1,139 / 1,274</div></div>
+      <div class="row-chart"><div class="cat">Spirits &amp; Wine</div><div class="track"><div class="fill se7" style="width:28.4%"></div><div class="fill mm" style="width:27.9%"></div></div><div class="val">923 / 907</div></div>
+      <div class="row-chart"><div class="cat">Powdered Drinks</div><div class="track"><div class="fill se7" style="width:26.1%"></div><div class="fill mm" style="width:22.2%"></div></div><div class="val">848 / 721</div></div>
+      <div class="row-chart"><div class="cat">MM-only subs*</div><div class="track"><div class="fill se7" style="width:0%"></div><div class="fill mm" style="width:44.6%"></div></div><div class="val">— / 1,447</div></div>
+    </div>
+    <p class="note" style="margin-top:10px;">*MM-only: Milk Drinks (334), Coffee (216), Water (166), Tea (132), Sports Drinks (37) — 11 SKUs not classified in 7-Eleven's standard sub-categories.</p>
+  </div>
+</section>
+
+<!-- 5. Top products -->
+<section id="tops" style="padding-top:0;">
+  <div class="wrap">
+    <h2><span class="bar"></span>Top 10 Beverage SKUs by Stock Value</h2>
+    <p class="note">Where each store is investing the most pesos in beverages.</p>
+    <div class="two-col">
+      <div class="toplist a">
+        <div class="head">7-Eleven — Top 10 by stock value</div>
+        <ol>
+          <li><div class="n">Jose Cuervo Choco 375ml <small>Spirits &amp; Wine · ₱224.40 × 63</small></div><div class="v">₱9,074</div></li>
+          <li><div class="n">Tanduay Banana 700ml <small>Spirits &amp; Wine · ₱119.45 × 75</small></div><div class="v">₱5,768</div></li>
+          <li><div class="n">Nature's Spring Strawberry 1L <small>Bottled Water · ₱81.04 × 84</small></div><div class="v">₱5,268</div></li>
+          <li><div class="n">Summit Lemon 350ml <small>Soft Drinks · ₱123.44 × 55</small></div><div class="v">₱5,211</div></li>
+          <li><div class="n">Cobra Honey Can 330ml <small>Energy Drinks · ₱121.45 × 56</small></div><div class="v">₱5,015</div></li>
+          <li><div class="n">Milo 3in1 BBQ 25g Sachet <small>Powdered Drinks · ₱118.98 × 63</small></div><div class="v">₱4,365</div></li>
+          <li><div class="n">San Mig Coffee Sweet Can 240ml <small>Coffee (RTD) · ₱67.69 × 90</small></div><div class="v">₱4,318</div></li>
+          <li><div class="n">Dutch Mill Sour Cream 250ml <small>Milk &amp; Dairy · ₱74.38 × 88</small></div><div class="v">₱4,305</div></li>
+          <li><div class="n">Sting Banana Can 330ml <small>Energy Drinks · ₱67.88 × 87</small></div><div class="v">₱4,286</div></li>
+          <li><div class="n">Pepsi Original Can 240ml <small>Soft Drinks · ₱65.56 × 96</small></div><div class="v">₱3,735</div></li>
+        </ol>
+      </div>
+      <div class="toplist b">
+        <div class="head">Mighty Mart — Top 10 by stock value</div>
+        <ol>
+          <li><div class="n">Jose Cuervo Choco 375ml <small>Spirits &amp; Wine · ₱213.24 × 98</small></div><div class="v">₱13,376</div></li>
+          <li><div class="n">Cobra Honey Can 330ml <small>Energy Drinks · ₱110.21 × 132</small></div><div class="v">₱10,828</div></li>
+          <li><div class="n">Zesto 300ml <small>Soft Drinks · ₱74.87 × 135</small></div><div class="v">₱9,037</div></li>
+          <li><div class="n">Del Monte Strawberry 300ml <small>Juices · ₱111.59 × 118</small></div><div class="v">₱6,660</div></li>
+          <li><div class="n">Absolute BBQ 6L <small>Spirits &amp; Wine · ₱72.88 × 113</small></div><div class="v">₱5,922</div></li>
+          <li><div class="n">Evian Grilled 250ml <small>Bottled Water · ₱124.43 × 67</small></div><div class="v">₱5,404</div></li>
+          <li><div class="n">C2 Extra 500ml <small>Soft Drinks · ₱48.47 × 138</small></div><div class="v">₱5,292</div></li>
+          <li><div class="n">Heineken Zesty Bottle 320ml <small>Beer · ₱75.75 × 93</small></div><div class="v">₱5,198</div></li>
+          <li><div class="n">Sting Banana Can 330ml <small>Energy Drinks · ₱61.49 × 100</small></div><div class="v">₱5,190</div></li>
+          <li><div class="n">Summit Classic 350ml <small>Soft Drinks · ₱56.06 × 103</small></div><div class="v">₱5,108</div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px;">Only Jose Cuervo Choco and Cobra Honey appear in both top-10s — and Mighty Mart stocks deeper (98 vs 63 bottles; 132 vs 56 cans) at a slightly lower price on both. 7-Eleven's top spenders include spirits it stocks exclusively (Tanduay Banana), while MM's include Zesto, Del Monte, Evian, and Heineken Zesty.</p>
+  </div>
+</section>
+
+<!-- 6. Exclusives -->
+<section id="excl" style="padding-top:0;">
+  <div class="wrap">
+    <h2><span class="bar"></span>Exclusive Lineups</h2>
+    <p class="note">Products found in one store's beverage inventory but not the other's.</p>
+    <div class="excl">
+      <div class="box a">
+        <h3>Only at 7-Eleven — 84 SKUs (4,441 units)</h3>
+        <p>Concentrated in Soft Drinks (16), Beer (12) and Juices (11) — a broader spirits-and-craft mix plus extra sizes. Examples: Tanduay Banana 700ml, Summit Lemon 350ml can, Nature's Spring Strawberry 1L, and 8 of its 20 Spirits &amp; Wine items.</p>
+      </div>
+      <div class="box b">
+        <h3>Only at Mighty Mart — 20 SKUs (1,448 units)</h3>
+        <p>Includes the entire chilled lineup (Starbucks Frappuccino, Gatorade Blue Ice, Red Bull Classic 250ml, Minute Maid Orange 240ml, Dutch Mill Yoghurt Drink, Buko Pandan juice cup), plus Wilkins Pure Water, Oishi Green Tea, Lipton iced tea, Starbucks coffee RTD, and Del Monte Strawberry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Takeaways -->
+<section id="takeaways" style="padding-top:0;">
+  <div class="wrap">
+    <h2><span class="bar"></span>Key Takeaways</h2>
+    <div class="chart-box" style="margin-top:0;">
+      <ul style="list-style:none;font-size:.92rem;">
+        <li style="padding:8px 0;border-bottom:1px solid var(--line);">🏪 <b>Scale:</b> 7-Eleven runs a 29% wider beverage assortment (295 vs 231 SKUs), led by spirits &amp; wine (20 vs 12 SKUs) and soft drinks (60 vs 47).</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--line);">💰 <b>Money on the shelf:</b> Mighty Mart parks more capital in beverages (₱465.8k vs ₱424.5k) with deeper volume of hero SKUs.</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--line);">📈 <b>Margin:</b> 7-Eleven's average beverage margin (33.6%) beats Mighty Mart's (32.1%) by ~1.5 points on near-identical average prices (₱40.13 vs ₱40.46).</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--line);">🏷️ <b>Pricing:</b> On the 211 items both carry, Mighty Mart is cheaper on 112 SKUs and 7-Eleven on 99 — a near coin-flip, with MM's edge averaging just ₱0.40 per unit.</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--line);">🥤 <b>Differentiation:</b> 7-Eleven differentiates through spirits/beer breadth (Tanduay, Jose Cuervo, 20 wine &amp; spirits SKUs); Mighty Mart through the chilled lineup (6 chilled SKUs, 485 units) and exclusive brands (Starbucks, Gatorade, Oishi).</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--line);">⏱️ <b>Velocity:</b> Mighty Mart sold 20,373 beverage units in the last 30 days vs 14,908 at 7-Eleven, and turns its shelf ~2 weeks faster (77 vs 89 days of cover) despite heavier volumes.</li>
+        <li style="padding:8px 0;">🚨 <b>Watch item:</b> 7-Eleven has one SKU below its reorder point — Ginebra San Miguel Choco 750ml (6 units vs reorder point 8); Mighty Mart has none.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Sources: 7-Eleven Store Inventory v2 (no circular refs) · Mighty Mart Inventory · Philippine Seven Corp public reporting (Inquirer, BusinessWorld, PSE Investor Days 2026)</span>
+    <span>Prepared Dec 5, 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
